@@ -83,6 +83,46 @@
 
            
 
+
+
+
+<!-- 🌟 Feedback Section -->
+<div class="feedback-container animate-up">
+    <button class="feedback-toggle-btn" onclick="toggleFeedback()" type="button">
+        <i class="fas fa-comments" style="color: #ff6b00; font-size: 20px;"></i>
+        <span id="fb-btn-text">فیدباکەکانی کۆرسی ئاستی باڵای ئێکسڵ</span>
+        <i class="fas fa-hand-pointer pointing-hand"></i>
+    </button>
+
+    <div id="feedback-details" class="feedback-content" style="display: none;">
+        <div class="feedback-inner">
+            <h3 class="feedback-header">
+                <i class="fas fa-star" style="color: #ff6b00;"></i>
+                <span id="fb-header-text">ڕاو بۆچوونی فێرخوازانی کۆرسی ئاستی باڵای ئێکسڵ</span>
+            </h3>
+
+            <div class="feedback-gallery" id="feedback-gallery">
+                <div class="feedback-card"><img src="Images/Feedback/1.jpg" alt="Feedback 1"></div>
+                <div class="feedback-card"><img src="Images/Feedback/2.jpg" alt="Feedback 2"></div>
+                <div class="feedback-card"><img src="Images/Feedback/3.jpg" alt="Feedback 3"></div>
+                <div class="feedback-card"><img src="Images/Feedback/4.jpg" alt="Feedback 4"></div>
+                <div class="feedback-card"><img src="Images/Feedback/5.jpeg" alt="Feedback 5"></div>
+                <div class="feedback-card"><img src="Images/Feedback/6.jpg" alt="Feedback 6"></div>
+                <div class="feedback-card"><img src="Images/Feedback/7.jpg" alt="Feedback 7"></div>
+                <div class="feedback-card"><img src="Images/Feedback/8.jpg" alt="Feedback 8"></div>
+                <div class="feedback-card"><img src="Images/Feedback/9.jpeg" alt="Feedback 9"></div>
+            </div>
+
+            <div class="pagination-container" id="pagination-controls"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
             <!-- 🌟 Voice Player Element (دواخرا بۆ ڕاستەوخۆ خوار لۆگۆکان) 🌟 -->
             <div class="voice-card-wrapper">
                 <div class="voice-item">
@@ -300,6 +340,23 @@
 
 
 
+
+
+
+
+                <!-- 🔎 Video Search Section -->
+        <div class="animate-up delay-2">
+            <div class="section-title">
+                <i class="fa-brands fa-youtube"></i>
+                <span id="sec-video-title">گەڕان بەدوای ڤیدیۆکان:</span>
+            </div>
+            <div class="video-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="videoSearchInput" autocomplete="off">
+            </div>
+            <div class="video-results" id="videoResults"></div>
+        </div>
+        
 
         
         <!-- Suitable For Section -->
