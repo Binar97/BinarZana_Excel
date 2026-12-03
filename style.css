@@ -1219,6 +1219,103 @@ body {
     animation: iconPulseGlow 2s infinite alternate;
 }
 
+
+/* 🔎 Video Search */
+.video-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid var(--card-border);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.05);
+}
+
+.video-search-box:focus-within {
+    border-color: var(--primary-red);
+    box-shadow: 0 4px 14px rgba(128, 0, 0, 0.15);
+}
+
+.video-search-box i {
+    color: var(--primary-red);
+}
+
+.video-search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px; /* 16px بۆ ئەوەی ئایفۆن زووم نەکات */
+    color: var(--text-dark);
+    min-width: 0;
+}
+
+.video-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.video-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--text-dark);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.video-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-red);
+    box-shadow: 0 8px 18px rgba(128, 0, 0, 0.12);
+}
+
+.video-card .yt-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #fdeae8;
+    color: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.video-card .video-title {
+    flex: 1;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-align: start;
+    line-height: 1.5;
+}
+
+.video-card .video-arrow {
+    color: var(--primary-red);
+    font-size: 0.85rem;
+}
+
+.video-no-result {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 12px;
+    background: #ffffff;
+    border: 1px dashed var(--card-border);
+    border-radius: 14px;
+}
+
+
+
 @keyframes iconPulseGlow {
     0% { box-shadow: 0 0 8px rgba(128, 0, 0, 0.4); transform: scale(1); }
     100% { box-shadow: 0 0 18px rgba(128, 0, 0, 0.8); transform: scale(1.05); }
@@ -1411,6 +1508,10 @@ body {
     font-weight: 800;
     flex-shrink: 0;
 }
+
+
+
+/* ئەم دێرانەی خوارەوە بۆ ئەوەیەیە کە بەشێ ڕێگەکان لە مۆبایلدا هەر لە تەنیشت یەک بن نەیاتە خوار */
 /* هەردوو ڕێگەکە هەمیشە لەتەنیشت یەک بن (تەنانەت لە مۆبایل) */
 .branches-container {
     grid-template-columns: 1fr 1fr;
@@ -1450,3 +1551,204 @@ body {
     }
 }
 
+
+/* ================== Feedback Section ================== */
+.feedback-container {
+    margin-top: 6px;
+    width: 100%;
+}
+
+.feedback-toggle-btn {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #800000 0%, #800000 100%);
+    border: 2px solid #ff6b00;
+    border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.25);
+    animation: fbPulseGlow 2.5s infinite ease-in-out;
+}
+
+.feedback-toggle-btn * {
+    position: relative;
+    z-index: 2;
+}
+
+.feedback-toggle-btn:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.5);
+    background: linear-gradient(135deg, #28354d 0%, #1a2332 100%);
+}
+
+/* Lightning / Shimmer Effect */
+.feedback-toggle-btn::before,
+.page-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        rgba(255, 107, 0, 0.8),
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: fbLightningSweep 3s infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes fbLightningSweep {
+    0% { left: -150%; }
+    20% { left: 150%; }
+    100% { left: 150%; }
+}
+
+@keyframes fbPulseGlow {
+    0%, 100% { box-shadow: 0 4px 15px rgba(255, 107, 0, 0.2); }
+    50% { box-shadow: 0 6px 22px rgba(255, 107, 0, 0.5); }
+}
+
+.pointing-hand {
+    color: #ff6b00;
+    font-size: 20px;
+    animation: bounceHand 1s infinite alternate ease-in-out;
+}
+
+@keyframes bounceHand {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.3) rotate(-10deg); }
+}
+
+@keyframes fbFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-content {
+    margin-top: 15px;
+    background: #800000;
+    border: 1px solid rgba(255, 107, 0, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+    animation: fbFadeIn 0.4s ease-in-out;
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.35);
+}
+
+.feedback-header {
+    text-align: center;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 18px;
+    border-bottom: 2px dashed rgba(255, 107, 0, 0.3);
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.6;
+}
+
+.feedback-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+.feedback-card {
+    width: 100%;
+    background: #f4e8e1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: none; /* کۆنتڕۆڵ لە JS ـەوە دەکرێت */
+}
+
+.feedback-card.active-img {
+    display: block;
+    animation: fbFadeIn 0.4s ease-in-out;
+}
+
+.feedback-card:hover {
+    border-color: #ff6b00;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.35);
+}
+
+.feedback-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    direction: ltr;
+}
+
+.page-btn {
+    background: linear-gradient(135deg, #1f293d 0%, #111827 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn * {
+    position: relative;
+    z-index: 2;
+}
+
+.page-btn:hover:not(:disabled) {
+    border-color: #ff6b00;
+    color: #ff6b00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 107, 0, 0.4);
+}
+
+.page-btn.active-page {
+    background: linear-gradient(135deg, #ff6b00 0%, #ff8800 100%);
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.5);
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.1);
+}
