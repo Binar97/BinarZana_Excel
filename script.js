@@ -51,6 +51,8 @@ const translations = {
         btnWaChat: 'نامە',
         btnWaCall: 'پەیوەندی',
         footerText: '© ئامادەین بۆ دروستکردنی هەمان شێوازی پلاتفۆڕم بۆ کارەکانت',
+        fbBtn: 'فیدباکەکانی کۆرسی ئاستی باڵای ئێکسڵ',
+        fbHeader: 'ڕاو بۆچوونی فێرخوازانی کۆرسی ئاستی باڵای ئێکسڵ',
         systemsTitle: 'خەریتەی ڕێگەی دەستپێکردن (سیستەمەکان)',
         systemsSub: '🔹 کلیک بکە بۆ بینینی نەخشەی تەواوی خولەکە',
         branch1Title: 'ڕێگەی یەکەم: (Relations)',
@@ -115,6 +117,8 @@ const translations = {
         btnWaChat: 'پەیام',
         btnWaCall: 'پەیوەندی',
         footerText: '© ئەم ئامادەین بۆ دروستکرنا هەمان شێوازێ پلاتفۆرمێ بۆ کارێن تە',
+        fbBtn: 'فیدباکێن خولا ئاستێ بلند یا ئێکسڵ',
+        fbHeader: 'ڕا و بۆچوونێن فێرخوازێن خولا ئاستێ بلند یا ئێکسڵ',
         systemsTitle: 'نەخشەیا رێکا دەستپێکرنێ (سیستەم)',
         systemsSub: '🔹 کلیک بکە بۆ دیتنا نەخشەیا تەمامیا خولێ',
         branch1Title: 'رێکا ئێکێ: (Relations)',
@@ -179,6 +183,8 @@ const translations = {
         btnWaChat: 'رسالة',
         btnWaCall: 'اتصال',
         footerText: 'أنشئ التدريب الاحترافي لإكسل وقواعد البيانات 2026 ©',
+        fbBtn: 'آراء المتدربين في دورة إكسل المتقدمة',
+        fbHeader: 'تقييمات وآراء المتدربين',
         systemsTitle: 'خريطة طريق البداية (الأنظمة)',
         systemsSub: '🔹 انقر لعرض الخريطة الكاملة للدورة',
         branch1Title: 'المسار الأول: (Relations)',
@@ -243,6 +249,8 @@ const translations = {
         btnWaChat: 'پیام',
         btnWaCall: 'تماس',
         footerText: '© آماده طراحی پلتفرم‌های مشابه برای کسب‌وکار شما',
+        fbBtn: 'نظرات دانشجویان دوره پیشرفته اکسل',
+        fbHeader: 'نظرات و بازخورد دانشجویان',
         systemsTitle: 'نقشه راه شروع (سیستم‌ها)',
         systemsSub: '🔹 برای مشاهده نقشه کامل دوره کلیک کنید',
         branch1Title: 'مسیر اول: (Relations)',
@@ -307,6 +315,8 @@ const translations = {
         btnWaChat: 'Chat',
         btnWaCall: 'Call',
         footerText: 'Created for Professional Excel & Database Training 2026 ©',
+        fbBtn: 'Advanced Excel Course Feedback',
+        fbHeader: 'Students’ Feedback & Reviews',
         systemsTitle: 'Getting Started Roadmap (Systems)',
         systemsSub: '🔹 Click to view the full course roadmap',
         branch1Title: 'Path 1: (Relations)',
@@ -462,7 +472,7 @@ if (audio) {
         const curTime = audio.currentTime;
         const activeSubData = subtitlesData[currentLang];
         let activeSub = activeSubData[0].text;
-        
+
         for (let i = 0; i < activeSubData.length; i++) {
             if (curTime >= activeSubData[i].time) {
                 activeSub = activeSubData[i].text;
@@ -477,10 +487,10 @@ if (audio) {
         playBtnIcon.className = 'fas fa-play';
         voiceItem.classList.remove('playing');
         voiceSeekbar.value = 0;
-        aiSubtitleText.innerText = (currentLang === 'eng') ? "Play to listen to information..." : 
-                                   (currentLang === 'ara') ? "اضغط للتشغيل والاستماع إلى المعلومات..." : 
-                                   (currentLang === 'fa') ? "برای شنیدن اطلاعات روی پخش کلیک کنید..." : 
-                                   (currentLang === 'bah') ? "بۆ گوهلێکرنا زانیاریان کلیک ل پەیڤا لێدانێ بکە..." : 
+        aiSubtitleText.innerText = (currentLang === 'eng') ? "Play to listen to information..." :
+                                   (currentLang === 'ara') ? "اضغط للتشغيل والاستماع إلى المعلومات..." :
+                                   (currentLang === 'fa') ? "برای شنیدن اطلاعات روی پخش کلیک کنید..." :
+                                   (currentLang === 'bah') ? "بۆ گوهلێکرنا زانیاریان کلیک ل پەیڤا لێدانێ بکە..." :
                                    "دەستپێبکە بۆ بیستنی زانیارییەکان...";
     });
 }
@@ -488,9 +498,10 @@ if (audio) {
 function setLanguage(lang) {
     currentLang = lang;
     const data = translations[lang];
-    
+
     document.documentElement.setAttribute('dir', data.dir);
     document.documentElement.setAttribute('lang', lang);
+    updateVideoSearchLang(lang);
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.className = 'lang-btn';
@@ -505,7 +516,7 @@ function setLanguage(lang) {
     document.getElementById('edu-section-title').innerText = data.eduTitle;
     document.getElementById('voice-label-text').innerText = data.voiceLabel;
     document.getElementById('main-subtitle').innerText = data.mainSubtitle;
-    
+
     document.getElementById('offer-badge-text').innerText = data.offerBadge;
     document.getElementById('offer-main-title').innerText = data.offerTitle;
     document.getElementById('offer-main-sub').innerText = data.offerSub;
@@ -525,6 +536,12 @@ function setLanguage(lang) {
     document.getElementById('btn-text-wa-chat').innerText = data.btnWaChat;
     document.getElementById('btn-text-wa-call').innerText = data.btnWaCall;
     document.getElementById('footer-text').innerText = data.footerText;
+
+    // بەشی فیدباک
+    const fbBtnText = document.getElementById('fb-btn-text');
+    const fbHeaderText = document.getElementById('fb-header-text');
+    if (fbBtnText) fbBtnText.innerText = data.fbBtn;
+    if (fbHeaderText) fbHeaderText.innerText = data.fbHeader;
 
     // بەشی خەریتەی ڕێگە (Roadmap)
     document.getElementById('sec-systems-title').innerText = data.systemsTitle;
@@ -554,10 +571,10 @@ function setLanguage(lang) {
     learnContainer.innerHTML = data.learn.map(item => `<div class="grid-item">${item}</div>`).join('');
 
     if (aiSubtitleText) {
-        aiSubtitleText.innerText = (lang === 'eng') ? "Play to listen to information..." : 
-                                   (lang === 'ara') ? "اضغط للتشغيل والاستماع إلى المعلومات..." : 
-                                   (lang === 'fa') ? "برای شنیدن اطلاعات روی پخش کلیک کنید..." : 
-                                   (lang === 'bah') ? "بۆ گوهلێکرنا زانیاریان کلیک ل پەیڤا لێدانێ بکە..." : 
+        aiSubtitleText.innerText = (lang === 'eng') ? "Play to listen to information..." :
+                                   (lang === 'ara') ? "اضغط للتشغيل والاستماع إلى المعلومات..." :
+                                   (lang === 'fa') ? "برای شنیدن اطلاعات روی پخش کلیک کنید..." :
+                                   (lang === 'bah') ? "بۆ گوهلێکرنا زانیاریان کلیک ل پەیڤا لێدانێ بکە..." :
                                    "دەستپێبکە بۆ بیستنی زانیارییەکان...";
     }
 
@@ -574,7 +591,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('load', () => {
     const mainContent = document.body;
-    
+
     if (mainContent) {
         mainContent.style.transition = 'filter 1.5s ease, opacity 1.5s ease';
         mainContent.style.filter = 'blur(6px)';
@@ -662,5 +679,158 @@ function toggleSystemsDropdown() {
     const wrapper = document.getElementById('systemsWrapper');
     if (wrapper) {
         wrapper.classList.toggle('open');
+    }
+}
+
+
+// ============================================================
+// 🔎 گەڕان بەدوای ڤیدیۆکان
+// ============================================================
+
+// لێرە ڤیدیۆکانت زیاد بکە. هەر ڤیدیۆیەک: ناونیشان + لینک + وشە دۆزەرەوەکان (keywords)
+const videosData = [
+    {
+        title: 'فێربوونی وەصڵ لە ئێکسڵ',
+        url: 'https://www.youtube.com/watch?v=xvxxXFb9tWo&t=2762s',
+        keywords: ['invoice', 'وەصڵ', 'وصل قبض', 'وەسڵ', 'ژمارە وەصڵ']
+    },
+    {
+        title: 'فێربوونی فەنکشنی بینەر لە ئێکسڵ',
+        url: 'https://youtu.be/PAZzSKEnhxg?si=ym6kRyrkenHw6-Fw',
+        keywords: ['count', 'countif', 'بینەر', 'ژماردن', 'کاونت']
+    },
+    {
+        title: 'فەنکشنی VLOOKUP بە تەواوی',
+        url: 'https://www.youtube.com/watch?v=YYYYYYYYYYY',
+        keywords: ['vlookup', 'lookup', 'گەڕان', 'ڤیلووکئەپ']
+    }
+    // ڤیدیۆی نوێ لێرە زیاد بکە (لە دوای کۆمایەک)
+];
+
+// دەقی بەشەکە بۆ هەر زمانێک
+const videoSearchText = {
+    ckb: { title: 'گەڕان بەدوای فەنکشنەکان:', placeholder: 'ناوی فەنکشنێک بنووسە، بۆ نموونە: count', noResult: 'هیچ فەنکشنێک نەدۆزرایەوە' },
+    bah: { title: 'گەڕان ل دویڤ فەنکشنان:', placeholder: 'ناڤێ فەنکشنەکێ بنڤیسە، ب نموونە: count', noResult: 'چ فەنکشن نەهاتنە دیتن' },
+    ara: { title: 'ابحث عن الدوال:', placeholder: 'اكتب اسم دالة، مثال: count', noResult: 'لم يتم العثور على أي دالة' },
+    fa:  { title: 'جستجوی توابع:', placeholder: 'نام یک تابع را بنویسید، مثلاً: count', noResult: 'هیچ تابعی پیدا نشد' },
+    eng: { title: 'Search Functions:', placeholder: 'Type a function name, e.g. count', noResult: 'No functions found' }
+};
+
+// یەکسان‌کردنی نووسین (پیتی کوردی/عەرەبی + پیتی گەورە و بچووک)
+function normalizeText(str) {
+    return (str || '')
+        .toLowerCase()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/ة/g, 'ە')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+}
+
+function renderVideoResults() {
+    const input = document.getElementById('videoSearchInput');
+    const box = document.getElementById('videoResults');
+    if (!input || !box) return;
+
+    const query = normalizeText(input.value);
+
+    // ئەگەر هیچ نەنووسرابێت، هیچ نیشان مەدە
+    if (!query) {
+        box.innerHTML = '';
+        return;
+    }
+
+    const matches = videosData.filter(v => {
+        const haystack = normalizeText(v.title + ' ' + v.keywords.join(' '));
+        return haystack.includes(query);
+    });
+
+    if (matches.length === 0) {
+        const noText = (videoSearchText[currentLang] || videoSearchText.ckb).noResult;
+        box.innerHTML = `<div class="video-no-result">${noText}</div>`;
+        return;
+    }
+
+    const arrow = (document.documentElement.getAttribute('dir') === 'ltr') ? 'fa-arrow-right' : 'fa-arrow-left';
+
+    box.innerHTML = matches.map(v => `
+        <a href="${v.url}" target="_blank" rel="noopener" class="video-card">
+            <div class="yt-icon"><i class="fa-brands fa-youtube"></i></div>
+            <div class="video-title">${v.title}</div>
+            <i class="fa-solid ${arrow} video-arrow"></i>
+        </a>
+    `).join('');
+}
+
+function updateVideoSearchLang(lang) {
+    const t = videoSearchText[lang] || videoSearchText.ckb;
+    const title = document.getElementById('sec-video-title');
+    const input = document.getElementById('videoSearchInput');
+    if (title) title.innerText = t.title;
+    if (input) input.placeholder = t.placeholder;
+    renderVideoResults();
+}
+
+document.getElementById('videoSearchInput')?.addEventListener('input', renderVideoResults);
+
+
+// ============================================================
+// 💬 Feedback Section (Toggle + Pagination)
+// ============================================================
+let fbCurrentPage = 1;
+const fbItemsPerPage = 3;
+
+function toggleFeedback() {
+    const content = document.getElementById('feedback-details');
+    if (!content) return;
+
+    if (content.style.display === 'block') {
+        content.style.display = 'none';
+    } else {
+        content.style.display = 'block';
+        renderFeedbackPagination();
+    }
+}
+
+function renderFeedbackPagination() {
+    const cards = document.querySelectorAll('#feedback-gallery .feedback-card');
+    const totalPages = Math.ceil(cards.length / fbItemsPerPage);
+    const controls = document.getElementById('pagination-controls');
+    if (!controls) return;
+
+    controls.style.display = totalPages <= 1 ? 'none' : 'flex';
+    showFeedbackPage(fbCurrentPage, false);
+}
+
+function showFeedbackPage(page, shouldScroll = true) {
+    const cards = document.querySelectorAll('#feedback-gallery .feedback-card');
+    const totalPages = Math.ceil(cards.length / fbItemsPerPage);
+    if (!totalPages) return;
+
+    if (page < 1) page = 1;
+    if (page > totalPages) page = totalPages;
+    fbCurrentPage = page;
+
+    const start = (page - 1) * fbItemsPerPage;
+    const end = start + fbItemsPerPage;
+
+    cards.forEach((card, index) => {
+        card.classList.toggle('active-img', index >= start && index < end);
+    });
+
+    let html = '';
+    html += `<button class="page-btn" type="button" onclick="showFeedbackPage(${fbCurrentPage - 1})" ${fbCurrentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+
+    for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="page-btn ${i === fbCurrentPage ? 'active-page' : ''}" type="button" onclick="showFeedbackPage(${i})">${i}</button>`;
+    }
+
+    html += `<button class="page-btn" type="button" onclick="showFeedbackPage(${fbCurrentPage + 1})" ${fbCurrentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+
+    document.getElementById('pagination-controls').innerHTML = html;
+
+    if (shouldScroll) {
+        const gallery = document.getElementById('feedback-gallery');
+        if (gallery) gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
