@@ -1752,3 +1752,35 @@ body {
     cursor: not-allowed;
     border-color: rgba(255, 255, 255, 0.1);
 }
+
+
+/* ================== کارتەکانی سیستەمەکان ================== */
+.xb, .xb *{box-sizing:border-box;margin:0;padding:0;transition:none}
+.xb, .xb *:not(i){font-family:'Noto Sans Arabic',sans-serif}
+.xb{width:100%;max-width:480px;margin:0 auto;padding:8px 0 12px;background:#d6ddf8;border-radius:20px;overflow:hidden}
+.xb-stage{position:relative;width:100%;direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.xb-card{position:absolute;top:8px;left:50%;width:200px;height:300px;direction:rtl;display:flex;flex-direction:column;align-items:center;
+  padding:10px 9px;background:#eceef9;border:1px solid #fff;border-radius:18px;text-decoration:none;color:#222;
+  box-shadow:0 8px 20px rgba(50,65,140,.22);transform-origin:center;will-change:transform,opacity;cursor:pointer}
+.xb-card:focus-visible{outline:3px solid #1d6fe0}
+.xb-num{position:absolute;top:7px;right:8px;min-width:21px;height:21px;border-radius:11px;background:#5773d8;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.xb .xb-brand{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:23px;line-height:1.2;color:#5773d8;direction:ltr;margin-top:15px;white-space:nowrap}
+.xb-name{height:44px;display:flex;align-items:center;justify-content:center;text-align:center;color:#e3141c;font-weight:800;font-size:13px;line-height:1.5}
+.xb-art{display:flex;direction:rtl;gap:9px;align-items:flex-end;justify-content:center;height:76px;width:100%}
+.xb-ic{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:700;color:#4a5480}
+.xb-ic i{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;box-shadow:0 8px 16px rgba(40,50,110,.25)}
+.xb-ic.main i{width:52px;height:52px;border-radius:15px;font-size:24px}
+.xb-acc i{background:linear-gradient(145deg,#38c172,#107c41)}
+.xb-hr i{background:linear-gradient(145deg,#a06cf0,#6a2fc0)}
+.xb-rep i{background:linear-gradient(145deg,#ffb347,#e46f00)}
+.xb-list{list-style:none;width:100%;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.xb-list li{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;line-height:1.5;text-align:start}
+.xb-list li::before{content:'';flex:none;width:13px;height:13px;border-radius:50%;border:2px solid}
+.xb-list li:nth-child(1){color:#e3141c}.xb-list li:nth-child(1)::before{border-color:#1d6fe0}
+.xb-list li:nth-child(2){color:#2474d6}.xb-list li:nth-child(2)::before{border-color:#e3141c}
+.xb-list li:nth-child(3){color:#6a35c9}.xb-list li:nth-child(3)::before{border-color:#1fd63a}
+.xb-go{margin-top:auto;font-size:10px;font-weight:800;color:#fff;background:#e3141c;border-radius:20px;padding:3px 12px;visibility:hidden}
+.xb-card.front .xb-go{visibility:visible}
+.xb-nav{display:flex;direction:ltr;justify-content:center;align-items:center;gap:10px;margin-top:2px}
+.xb-nav button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#5773d8;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(50,65,140,.2)}
+.xb-count{min-width:56px;font-size:12px;text-align:center;font-weight:800;color:#3a4a9a}
