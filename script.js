@@ -834,3 +834,150 @@ function showFeedbackPage(page, shouldScroll = true) {
         if (gallery) gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
+
+
+// ============================================================
+// کارتەکانی سیستەمەکان
+// ============================================================
+(function () {
+  // [ ژمارە, ناو, لینک, ئایکۆنی سەرەکی (acc / hr / rep), خاڵی ١, خاڵی ٢, خاڵی ٣ ]
+  const systems = [
+    ['یەکەم', 'سیستەمی ژمێریاری', 'https://youtu.be/FJXGJQPWTHs', 'acc', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'بەڕێوەبردنی پارە بە وردی.'],
+    ['دووەم', 'سیستەمی دەفتەر قەرز', 'https://youtu.be/q5TrNUH-tMw', 'acc', 'تۆماری قەرزەکان.', 'داتابەیسی دەفتەر قەرز.', 'دروستکردنی بە ئێکسڵ.'],
+    ['سێیەم', 'سیستەمی دەفتەر وەصڵ', 'https://youtu.be/b1NoJgYFklI', 'rep', 'دروستکردنی وەصڵ.', 'گونجاو بۆ فرۆشگا.', 'دروستکردنی بە ئێکسڵ.'],
+    ['چوارەم', 'سیستەمی بەسەرچوونی کاڵاکان', 'https://youtu.be/PwdOsSDaWyc', 'rep', 'چاودێری بەسەرچوونی کاڵا.', 'داتابەیسی ئێکسڵ.', 'تایبەت بە فرۆشگاکەت.'],
+    ['پێنجەم', 'سیستەمی بەڕێوەبردنی کارمەندان', 'https://youtu.be/7uqRq2EPPt8', 'hr', 'قائیمەی مووچە.', 'ڕێکخستنی مۆڵەت.', 'بەڕێوەبردنی کارمەندان.'],
+    ['شەشەم', 'سیستەمی کارگێڕی (صادرە و واردە)', 'https://youtu.be/EEpwy4B6uKc', 'hr', 'تۆماری کتابی صادرە.', 'تۆماری کتابی واردە.', 'داتابەیسی کارگێڕی پڕۆفشناڵ.'],
+    ['حەوتەم', 'سیستەمی فرۆشگا', 'https://youtu.be/kMgMYoKXgew', 'acc', 'فرۆشتن و کۆگا.', 'مەسروفات و کرێی بینا.', 'تۆماری دەخیلە.'],
+    ['هەشتەم', 'سیستەمی مقاول', 'https://youtu.be/SiQlzTzedfY', 'acc', 'ژمێریاری مقاول.', 'دروستکردنی بە ئێکسڵ.', 'بە شێوازێکی پڕۆفشناڵ.'],
+    ['نۆیەم', 'سیستەمی کۆگا', 'https://youtu.be/4zoohhipFIM', 'rep', 'بەڕێوەبردنی کۆگا.', 'بەسەرچوونی کاڵاکانی مەغزەن.', 'بە شێوازێکی پڕۆفشناڵ.'],
+    ['دەیەم', 'سیستەمی بەڕێوەبردنی کاڵای داواکراو', 'https://youtu.be/gyQgYp9MV0M', 'rep', 'تۆماری کاڵای داواکراو.', 'کاڵای هاتوو و گەیشتوو.', 'داتابەیسی ئاستی باڵا.'],
+    ['یانزەیەم', 'سیستەمی پارەی هاتوو و ڕۆیشتوو', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'ژمێریاری بە ڕیڵەیشن.'],
+    ['دوانزەیەم', 'دەفتەر قەرز (قەرزدارم و قەرزدارمە)', 'https://youtu.be/N8mnPNTTLi4', 'acc', 'قەرزی خۆم و قەرزی خەڵک.', 'وەکیل و کەشف حساب.', 'ڕیڵەیشن و ڤیژواڵ بەیسک.'],
+    ['سیانزەیەم', 'سیستەمی ئاڵوگۆڕی دراو', 'https://youtu.be/mqComnW3VMc', 'acc', 'ئاڵوگۆڕی دراو.', 'چەندین دراو لەخۆ دەگرێت.', 'داتابەیسی تایبەت.'],
+    ['چواردەیەم', 'سیستەمی کۆگا و فرۆشتن (بە وێنە)', 'https://youtu.be/31AnoiGHQ2c', 'rep', 'فرۆشتن و کۆگا.', 'وێنەی کاڵاکانیش هەیە.', 'ئاستێکی بەرزی ئێکسڵ.'],
+    ['پانزەیەم', 'سیستەمی دەفتەر وەصڵ (ڕیڵەیشن)', 'https://youtu.be/g-P6KoQUEnU', 'rep', 'دەفتەر وەصڵ.', 'گەشەپێدراو بە ڕیڵەیشن.', 'ئاستێکی بەرزی ئێکسڵ.'],
+    ['شانزەیەم', 'سیستەمی کارمەندان و ژمێریاری', 'https://youtu.be/ZamePhsZ5nk', 'hr', 'کاتی زیادە و پاداشت.', 'سزا و غیاب و مۆڵەت.', 'قائیمەی مووچەی مانگانە.'],
+    ['حەڤدەیەم', 'سیستەمی ژمێریاری کارگە', 'https://www.youtube.com/watch?v=9DGHrqSCtig&t=16s', 'acc', 'تۆماری داتای ڕۆژانە.', 'مەسروفات و دەخیلە.', 'بەڕێوەبردنی قاسە.'],
+    ['هەژدەیەم', 'سیستەمی فاست فوود', 'https://www.youtube.com/watch?v=DOOo3NsTfAg&t=14s', 'acc', 'تۆمار و فرۆشتنی خواردن.', 'فرۆشتن بە قەرز.', 'فرۆشتن بە کاش.'],
+    ['نۆزدەیەم', 'سیستەمی بەنزینخانە', 'https://www.youtube.com/watch?v=AoTc5_iRmQo', 'rep', 'تۆماری عەداد.', 'دەفتەری ڕۆژانە و ڕاپۆرتەکان.', 'کۆگا و خەزان.'],
+    ['بیستەم', 'سیستەمی بەڕێوەبردنی پارە', 'https://youtu.be/gyQgYp9MV0M', 'acc', 'بەڕێوەبردنی پارە.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+    ['بیست و یەک', 'دەفتەر قەرز و مەسروفات', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'تۆماری قەرز و مەسروفات.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+    ['بیست و دوو', 'سیستەمی کاشێری', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'فرۆشتن بە کاشێر.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+  ];
+
+  const icons = { acc: ['fa-calculator', 'ژمێریاری'], hr: ['fa-users', 'HR'], rep: ['fa-chart-column', 'ڕاپۆرت'] };
+  const N = systems.length;
+  const stage = document.getElementById('xbStage');
+  const count = document.getElementById('xbCount');
+  const playBtn = document.getElementById('xbPlay');
+  if (!stage) return;
+
+  const HOLD = 2200;   // ماوەی وەستان لە پێشەوە (میلی چرکە)
+  const MOVE = 1600;   // ماوەی جوڵەی هێواش (میلی چرکە)
+
+  const cards = systems.map(([num, name, url, main, ...points], i) => {
+    // ئایکۆنی سەرەکی دەکەوێتە ناوەڕاست و گەورەترە
+    const order = Object.keys(icons).filter(k => k !== main);
+    order.splice(1, 0, main);
+    const a = document.createElement('a');
+    a.className = 'xb-card';
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.draggable = false;
+    a.innerHTML =
+      `<span class="xb-num">${i + 1}</span>
+       <div class="xb-brand">Excel Binar</div>
+       <div class="xb-name">${name}</div>
+       <div class="xb-art">${order.map(k =>
+         `<span class="xb-ic xb-${k}${k === main ? ' main' : ''}"><i class="fa-solid ${icons[k][0]}"></i>${icons[k][1]}</span>`).join('')}</div>
+       <ul class="xb-list">${points.map(p => `<li>${p}</li>`).join('')}</ul>
+       <span class="xb-go"><i class="fa-brands fa-youtube"></i> بینینی وانەکە</span>`;
+    a.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); return; }
+      const d = offset(i);
+      if (Math.abs(d) > 0.5) { e.preventDefault(); go(Math.round(pos + d)); }
+    });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(Math.round(pos + offset(i))); });
+    stage.appendChild(a);
+    return a;
+  });
+
+  let pos = 0, from = 0, to = 0, start = null, wait = 0, last = null;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hover = false, dragX = null, dragPos = 0, dragged = false;
+
+  // دووری کارتەکە لە پێشەوە: لە -3 تا N-3، بۆیە شەش دانە (-2 تا 3) هەمیشە دیارن
+  function offset(i) { return ((((i - pos + 3) % N) + N) % N) - 3; }
+
+  function draw() {
+    const W = stage.clientWidth;
+    const base = Math.min(1, Math.max(0.8, W / 460));      // قەبارە بەپێی شاشە
+    const cw = 200 * base;
+    const half = W / 2 - 6;
+    const scaleAt = x => 1 - 0.11 * Math.min(x, 3.5);
+    // دوورترین کارت (3) بە تەواوی لەناو شاشەکەدا بمێنێتەوە
+    const reach = Math.max(0, Math.min(half - cw * scaleAt(3) / 2, 470));
+    const shift = reach / 12;                              // هاوسەنگکردنی ٢ لای چەپ و ٣ لای ڕاست
+    cards.forEach((c, i) => {
+      const d = offset(i), x = Math.abs(d);
+      const spread = Math.sign(d) * Math.pow(Math.min(x, 3.5) / 3, 0.8) * reach;
+      const alpha = d < -2 ? 1 + (d + 2) : d > 3 ? 4 - d : 1;
+      const o = Math.max(0, Math.min(1, alpha));
+      c.style.transform = `translateX(${-100 + spread - shift}px) scale(${base * scaleAt(x)})`;
+      c.style.opacity = o;
+      c.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      c.style.zIndex = 100 - Math.round(x * 10);
+      c.style.filter = x < 0.5 ? 'none' : `blur(${Math.min(x - 0.5, 2) * 0.7}px)`;
+      c.tabIndex = x < 0.5 ? 0 : -1;
+      c.classList.toggle('front', x < 0.5);
+    });
+    stage.style.height = (150 + 150 * base + 20) + 'px';
+    const front = ((Math.round(pos) % N) + N) % N;
+    count.textContent = `${front + 1} / ${N}`;
+  }
+
+  function go(target) { from = pos; to = target; start = performance.now(); wait = 0; }
+
+  function tick(now) {
+    const dt = last === null ? 0 : Math.min(now - last, 100);
+    last = now;
+    if (dragX === null) {
+      if (start !== null) {
+        const t = Math.max(0, Math.min(1, (now - start) / MOVE));
+        pos = from + (to - from) * (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        if (t === 1) start = null;
+      } else if (playing && !hover) {
+        wait += dt;
+        if (wait >= HOLD) go(Math.round(pos) + 1);
+      }
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  function setIcon() { playBtn.innerHTML = `<i class="fa-solid ${playing ? 'fa-pause' : 'fa-play'}"></i>`; }
+  playBtn.onclick = () => { playing = !playing; setIcon(); };
+  document.getElementById('xbPrev').onclick = () => go(Math.round(start !== null ? to : pos) - 1);
+  document.getElementById('xbNext').onclick = () => go(Math.round(start !== null ? to : pos) + 1);
+
+  // ماوس لەسەر کارت = وەستان
+  stage.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') hover = !!e.target.closest('.xb-card'); });
+  stage.addEventListener('pointerleave', () => { hover = false; });
+
+  // ڕاکێشان بە پەنجە یان ماوس
+  stage.addEventListener('pointerdown', e => { dragX = e.clientX; dragPos = pos; dragged = false; start = null; });
+  window.addEventListener('pointermove', e => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX;
+    if (Math.abs(dx) > 8) dragged = true;
+    if (dragged) pos = dragPos - dx / 80;
+  });
+  const end = () => { if (dragX === null) return; dragX = null; go(Math.round(pos)); };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+
+  setIcon();
+  requestAnimationFrame(tick);
+})();
