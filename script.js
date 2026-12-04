@@ -502,6 +502,7 @@ function setLanguage(lang) {
     document.documentElement.setAttribute('dir', data.dir);
     document.documentElement.setAttribute('lang', lang);
     updateVideoSearchLang(lang);
+    if (window.updateSystemsLang) window.updateSystemsLang(lang);
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.className = 'lang-btn';
@@ -840,33 +841,173 @@ function showFeedbackPage(page, shouldScroll = true) {
 // کارتەکانی سیستەمەکان
 // ============================================================
 (function () {
-  // [ ژمارە, ناو, لینک, ئایکۆنی سەرەکی (acc / hr / rep), خاڵی ١, خاڵی ٢, خاڵی ٣ ]
+  // هەر سیستەمێک: لینک + ئایکۆنی سەرەکی + بۆ هەر زمانێک [ناو، خاڵی ١، خاڵی ٢، خاڵی ٣]
   const systems = [
-    ['یەکەم', 'سیستەمی ژمێریاری', 'https://youtu.be/FJXGJQPWTHs', 'acc', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'بەڕێوەبردنی پارە بە وردی.'],
-    ['دووەم', 'سیستەمی دەفتەر قەرز', 'https://youtu.be/q5TrNUH-tMw', 'acc', 'تۆماری قەرزەکان.', 'داتابەیسی دەفتەر قەرز.', 'دروستکردنی بە ئێکسڵ.'],
-    ['سێیەم', 'سیستەمی دەفتەر وەصڵ', 'https://youtu.be/b1NoJgYFklI', 'rep', 'دروستکردنی وەصڵ.', 'گونجاو بۆ فرۆشگا.', 'دروستکردنی بە ئێکسڵ.'],
-    ['چوارەم', 'سیستەمی بەسەرچوونی کاڵاکان', 'https://youtu.be/PwdOsSDaWyc', 'rep', 'چاودێری بەسەرچوونی کاڵا.', 'داتابەیسی ئێکسڵ.', 'تایبەت بە فرۆشگاکەت.'],
-    ['پێنجەم', 'سیستەمی بەڕێوەبردنی کارمەندان', 'https://youtu.be/7uqRq2EPPt8', 'hr', 'قائیمەی مووچە.', 'ڕێکخستنی مۆڵەت.', 'بەڕێوەبردنی کارمەندان.'],
-    ['شەشەم', 'سیستەمی کارگێڕی (صادرە و واردە)', 'https://youtu.be/EEpwy4B6uKc', 'hr', 'تۆماری کتابی صادرە.', 'تۆماری کتابی واردە.', 'داتابەیسی کارگێڕی پڕۆفشناڵ.'],
-    ['حەوتەم', 'سیستەمی فرۆشگا', 'https://youtu.be/kMgMYoKXgew', 'acc', 'فرۆشتن و کۆگا.', 'مەسروفات و کرێی بینا.', 'تۆماری دەخیلە.'],
-    ['هەشتەم', 'سیستەمی مقاول', 'https://youtu.be/SiQlzTzedfY', 'acc', 'ژمێریاری مقاول.', 'دروستکردنی بە ئێکسڵ.', 'بە شێوازێکی پڕۆفشناڵ.'],
-    ['نۆیەم', 'سیستەمی کۆگا', 'https://youtu.be/4zoohhipFIM', 'rep', 'بەڕێوەبردنی کۆگا.', 'بەسەرچوونی کاڵاکانی مەغزەن.', 'بە شێوازێکی پڕۆفشناڵ.'],
-    ['دەیەم', 'سیستەمی بەڕێوەبردنی کاڵای داواکراو', 'https://youtu.be/gyQgYp9MV0M', 'rep', 'تۆماری کاڵای داواکراو.', 'کاڵای هاتوو و گەیشتوو.', 'داتابەیسی ئاستی باڵا.'],
-    ['یانزەیەم', 'سیستەمی پارەی هاتوو و ڕۆیشتوو', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'ژمێریاری بە ڕیڵەیشن.'],
-    ['دوانزەیەم', 'دەفتەر قەرز (قەرزدارم و قەرزدارمە)', 'https://youtu.be/N8mnPNTTLi4', 'acc', 'قەرزی خۆم و قەرزی خەڵک.', 'وەکیل و کەشف حساب.', 'ڕیڵەیشن و ڤیژواڵ بەیسک.'],
-    ['سیانزەیەم', 'سیستەمی ئاڵوگۆڕی دراو', 'https://youtu.be/mqComnW3VMc', 'acc', 'ئاڵوگۆڕی دراو.', 'چەندین دراو لەخۆ دەگرێت.', 'داتابەیسی تایبەت.'],
-    ['چواردەیەم', 'سیستەمی کۆگا و فرۆشتن (بە وێنە)', 'https://youtu.be/31AnoiGHQ2c', 'rep', 'فرۆشتن و کۆگا.', 'وێنەی کاڵاکانیش هەیە.', 'ئاستێکی بەرزی ئێکسڵ.'],
-    ['پانزەیەم', 'سیستەمی دەفتەر وەصڵ (ڕیڵەیشن)', 'https://youtu.be/g-P6KoQUEnU', 'rep', 'دەفتەر وەصڵ.', 'گەشەپێدراو بە ڕیڵەیشن.', 'ئاستێکی بەرزی ئێکسڵ.'],
-    ['شانزەیەم', 'سیستەمی کارمەندان و ژمێریاری', 'https://youtu.be/ZamePhsZ5nk', 'hr', 'کاتی زیادە و پاداشت.', 'سزا و غیاب و مۆڵەت.', 'قائیمەی مووچەی مانگانە.'],
-    ['حەڤدەیەم', 'سیستەمی ژمێریاری کارگە', 'https://www.youtube.com/watch?v=9DGHrqSCtig&t=16s', 'acc', 'تۆماری داتای ڕۆژانە.', 'مەسروفات و دەخیلە.', 'بەڕێوەبردنی قاسە.'],
-    ['هەژدەیەم', 'سیستەمی فاست فوود', 'https://www.youtube.com/watch?v=DOOo3NsTfAg&t=14s', 'acc', 'تۆمار و فرۆشتنی خواردن.', 'فرۆشتن بە قەرز.', 'فرۆشتن بە کاش.'],
-    ['نۆزدەیەم', 'سیستەمی بەنزینخانە', 'https://www.youtube.com/watch?v=AoTc5_iRmQo', 'rep', 'تۆماری عەداد.', 'دەفتەری ڕۆژانە و ڕاپۆرتەکان.', 'کۆگا و خەزان.'],
-    ['بیستەم', 'سیستەمی بەڕێوەبردنی پارە', 'https://youtu.be/gyQgYp9MV0M', 'acc', 'بەڕێوەبردنی پارە.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
-    ['بیست و یەک', 'دەفتەر قەرز و مەسروفات', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'تۆماری قەرز و مەسروفات.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
-    ['بیست و دوو', 'سیستەمی کاشێری', 'https://youtu.be/g6u7TzT9Lxg', 'acc', 'فرۆشتن بە کاشێر.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+    { url: 'https://youtu.be/FJXGJQPWTHs', main: 'acc',
+      ckb: ['سیستەمی ژمێریاری', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'بەڕێوەبردنی پارە بە وردی.'],
+      bah: ['سیستەمێ ژمێریاریێ', 'تۆمارکرنا پارێ هاتی.', 'تۆمارکرنا پارێ چووی.', 'برێڤەبرنا پارەی ب هووری.'],
+      ara: ['نظام المحاسبة', 'تسجيل الأموال الواردة.', 'تسجيل الأموال الصادرة.', 'إدارة دقيقة للأموال.'],
+      fa: ['سیستم حسابداری', 'ثبت پول دریافتی.', 'ثبت پول پرداختی.', 'مدیریت دقیق پول.'],
+      eng: ['Accounting System', 'Record money coming in.', 'Record money going out.', 'Precise money management.'],
+    },
+    { url: 'https://youtu.be/q5TrNUH-tMw', main: 'acc',
+      ckb: ['سیستەمی دەفتەر قەرز', 'تۆماری قەرزەکان.', 'داتابەیسی دەفتەر قەرز.', 'دروستکردنی بە ئێکسڵ.'],
+      bah: ['سیستەمێ دەفتەرا قەرزان', 'تۆمارکرنا قەرزان.', 'داتابەیسا دەفتەرا قەرزان.', 'دروستکرن ب ئێکسڵ.'],
+      ara: ['نظام دفتر الديون', 'تسجيل الديون.', 'قاعدة بيانات الديون.', 'مبني بالإكسل.'],
+      fa: ['سیستم دفتر بدهی', 'ثبت بدهی‌ها.', 'پایگاه داده بدهی.', 'ساخته‌شده با اکسل.'],
+      eng: ['Debt Ledger System', 'Record debts.', 'Debt ledger database.', 'Built in Excel.'],
+    },
+    { url: 'https://youtu.be/b1NoJgYFklI', main: 'rep',
+      ckb: ['سیستەمی دەفتەر وەصڵ', 'دروستکردنی وەصڵ.', 'گونجاو بۆ فرۆشگا.', 'دروستکردنی بە ئێکسڵ.'],
+      bah: ['سیستەمێ دەفتەرا وەصڵان', 'دروستکرنا وەصڵان.', 'گونجایە بۆ فرۆشگەهێ.', 'دروستکرن ب ئێکسڵ.'],
+      ara: ['نظام دفتر الوصولات', 'إنشاء الوصولات.', 'مناسب للمتاجر.', 'مبني بالإكسل.'],
+      fa: ['سیستم دفتر رسید', 'صدور رسید.', 'مناسب فروشگاه.', 'ساخته‌شده با اکسل.'],
+      eng: ['Receipt Book System', 'Create receipts.', 'Suited to shops.', 'Built in Excel.'],
+    },
+    { url: 'https://youtu.be/PwdOsSDaWyc', main: 'rep',
+      ckb: ['سیستەمی بەسەرچوونی کاڵاکان', 'چاودێری بەسەرچوونی کاڵا.', 'داتابەیسی ئێکسڵ.', 'تایبەت بە فرۆشگاکەت.'],
+      bah: ['سیستەمێ ب سەرچوونا کەلوپەلان', 'چاڤدێریا ب سەرچوونێ.', 'داتابەیسا ئێکسڵ.', 'تایبەت ب فرۆشگەها تە.'],
+      ara: ['نظام انتهاء صلاحية البضائع', 'متابعة تواريخ الانتهاء.', 'قاعدة بيانات إكسل.', 'مخصص لمتجرك.'],
+      fa: ['سیستم تاریخ انقضای کالا', 'پیگیری انقضای کالا.', 'پایگاه داده اکسل.', 'ویژه فروشگاه شما.'],
+      eng: ['Product Expiry System', 'Track expiry dates.', 'Excel database.', 'Made for your shop.'],
+    },
+    { url: 'https://youtu.be/7uqRq2EPPt8', main: 'hr',
+      ckb: ['سیستەمی بەڕێوەبردنی کارمەندان', 'قائیمەی مووچە.', 'ڕێکخستنی مۆڵەت.', 'بەڕێوەبردنی کارمەندان.'],
+      bah: ['سیستەمێ برێڤەبرنا کارمەندان', 'لیستا مووچەی.', 'رێکخستنا مۆلەتان.', 'برێڤەبرنا کارمەندان.'],
+      ara: ['نظام إدارة الموظفين', 'قائمة الرواتب.', 'تنظيم الإجازات.', 'إدارة شؤون الموظفين.'],
+      fa: ['سیستم مدیریت کارمندان', 'لیست حقوق.', 'تنظیم مرخصی.', 'مدیریت کارکنان.'],
+      eng: ['Employee Management System', 'Payroll list.', 'Leave tracking.', 'Staff management.'],
+    },
+    { url: 'https://youtu.be/EEpwy4B6uKc', main: 'hr',
+      ckb: ['سیستەمی صادرە و واردە', 'تۆماری کتابی صادرە.', 'تۆماری کتابی واردە.', 'داتابەیسی کارگێڕی.'],
+      bah: ['سیستەمێ صادرە و واردە', 'تۆمارکرنا نڤیسارێن صادرە.', 'تۆمارکرنا نڤیسارێن واردە.', 'داتابەیسا کارگێریێ.'],
+      ara: ['نظام الصادر والوارد', 'تسجيل الكتب الصادرة.', 'تسجيل الكتب الواردة.', 'قاعدة بيانات إدارية.'],
+      fa: ['سیستم نامه‌های صادره و وارده', 'ثبت نامه‌های صادره.', 'ثبت نامه‌های وارده.', 'پایگاه داده اداری.'],
+      eng: ['Incoming & Outgoing Letters', 'Log outgoing letters.', 'Log incoming letters.', 'Administrative database.'],
+    },
+    { url: 'https://youtu.be/kMgMYoKXgew', main: 'acc',
+      ckb: ['سیستەمی فرۆشگا', 'فرۆشتن و کۆگا.', 'مەسروفات و کرێی بینا.', 'تۆماری دەخیلە.'],
+      bah: ['سیستەمێ فرۆشگەهێ', 'فرۆتن و کۆگە.', 'خەرجی و کرێیا ئاڤاهی.', 'تۆمارکرنا دەخیلێ.'],
+      ara: ['نظام المتجر', 'المبيعات والمخزن.', 'المصروفات وإيجار المبنى.', 'تسجيل الدخيلة.'],
+      fa: ['سیستم فروشگاه', 'فروش و انبار.', 'هزینه‌ها و اجاره.', 'ثبت دخل.'],
+      eng: ['Shop System', 'Sales and stock.', 'Expenses and rent.', 'Cash drawer records.'],
+    },
+    { url: 'https://youtu.be/SiQlzTzedfY', main: 'acc',
+      ckb: ['سیستەمی مقاول', 'ژمێریاری مقاول.', 'دروستکردنی بە ئێکسڵ.', 'بە شێوازێکی پڕۆفشناڵ.'],
+      bah: ['سیستەمێ مقاولی', 'ژمێریاریا مقاولی.', 'دروستکرن ب ئێکسڵ.', 'ب شێوازەکێ پڕۆفیشناڵ.'],
+      ara: ['نظام المقاول', 'محاسبة المقاولين.', 'مبني بالإكسل.', 'بأسلوب احترافي.'],
+      fa: ['سیستم پیمانکاری', 'حسابداری پیمانکار.', 'ساخته‌شده با اکسل.', 'به شیوه حرفه‌ای.'],
+      eng: ['Contractor System', 'Contractor accounting.', 'Built in Excel.', 'Professional design.'],
+    },
+    { url: 'https://youtu.be/4zoohhipFIM', main: 'rep',
+      ckb: ['سیستەمی کۆگا', 'بەڕێوەبردنی کۆگا.', 'بەسەرچوونی کاڵاکانی مەغزەن.', 'بە شێوازێکی پڕۆفشناڵ.'],
+      bah: ['سیستەمێ کۆگەهێ', 'برێڤەبرنا کۆگەهێ.', 'ب سەرچوونا کەلوپەلێن مەخزەنێ.', 'ب شێوازەکێ پڕۆفیشناڵ.'],
+      ara: ['نظام المخزن', 'إدارة المخزن.', 'صلاحية بضائع المخزن.', 'بأسلوب احترافي.'],
+      fa: ['سیستم انبار', 'مدیریت انبار.', 'انقضای کالاهای انبار.', 'به شیوه حرفه‌ای.'],
+      eng: ['Warehouse System', 'Warehouse management.', 'Stock expiry tracking.', 'Professional design.'],
+    },
+    { url: 'https://youtu.be/gyQgYp9MV0M', main: 'rep',
+      ckb: ['سیستەمی کاڵای داواکراو', 'تۆماری کاڵای داواکراو.', 'کاڵای هاتوو و گەیشتوو.', 'داتابەیسی ئاستی باڵا.'],
+      bah: ['سیستەمێ کەلوپەلێن داخوازکری', 'تۆمارکرنا داخوازیان.', 'کەلوپەلێن هاتی و گەهشتی.', 'داتابەیسا ئاستێ بلند.'],
+      ara: ['نظام البضائع المطلوبة', 'تسجيل الطلبيات.', 'البضائع القادمة والواصلة.', 'قاعدة بيانات متقدمة.'],
+      fa: ['سیستم کالای سفارشی', 'ثبت سفارش‌ها.', 'کالای در راه و رسیده.', 'پایگاه داده پیشرفته.'],
+      eng: ['Ordered Goods System', 'Record orders.', 'Incoming and arrived goods.', 'Advanced database.'],
+    },
+    { url: 'https://youtu.be/g6u7TzT9Lxg', main: 'acc',
+      ckb: ['سیستەمی پارەی هاتوو و ڕۆیشتوو', 'تۆماری پارەی هاتوو.', 'تۆماری پارەی ڕۆیشتوو.', 'ژمێریاری بە ڕیڵەیشن.'],
+      bah: ['سیستەمێ پارێ هاتی و چووی', 'تۆمارکرنا پارێ هاتی.', 'تۆمارکرنا پارێ چووی.', 'ژمێریاری ب ڕیلەیشن.'],
+      ara: ['نظام الوارد والصادر المالي', 'تسجيل الأموال الواردة.', 'تسجيل الأموال الصادرة.', 'محاسبة بالعلاقات.'],
+      fa: ['سیستم دریافت و پرداخت', 'ثبت پول دریافتی.', 'ثبت پول پرداختی.', 'حسابداری رابطه‌ای.'],
+      eng: ['Cash In & Out System', 'Record money coming in.', 'Record money going out.', 'Relational accounting.'],
+    },
+    { url: 'https://youtu.be/N8mnPNTTLi4', main: 'acc',
+      ckb: ['دەفتەر قەرزی دوو لایەنە', 'قەرزی خۆم و قەرزی خەڵک.', 'وەکیل و کەشف حساب.', 'ڕیڵەیشن و ڤیژواڵ بەیسک.'],
+      bah: ['دەفتەرا قەرزێن دوو ئالی', 'قەرزێ من و قەرزێ خەلکی.', 'وەکیل و کەشف حساب.', 'ڕیلەیشن و ڤیژوال بەیسک.'],
+      ara: ['دفتر الديون المزدوج', 'ديوني وديون الناس عندي.', 'الوكلاء وكشف الحساب.', 'علاقات وفيجوال بيسك.'],
+      fa: ['دفتر بدهی دوطرفه', 'بدهی من و طلب من.', 'نماینده و صورت‌حساب.', 'رابطه‌ها و ویژوال بیسیک.'],
+      eng: ['Two-Way Debt Ledger', 'What I owe and am owed.', 'Agents and statements.', 'Relations and Visual Basic.'],
+    },
+    { url: 'https://youtu.be/mqComnW3VMc', main: 'acc',
+      ckb: ['سیستەمی ئاڵوگۆڕی دراو', 'ئاڵوگۆڕی دراو.', 'چەندین دراو لەخۆ دەگرێت.', 'داتابەیسی تایبەت.'],
+      bah: ['سیستەمێ گوهۆڕینا دراڤی', 'گوهۆڕینا دراڤی.', 'گەلەک دراڤان ب خۆڤە دگریت.', 'داتابەیسا تایبەت.'],
+      ara: ['نظام صرافة العملات', 'تبديل العملات.', 'يدعم عدة عملات.', 'قاعدة بيانات خاصة.'],
+      fa: ['سیستم صرافی ارز', 'تبدیل ارز.', 'پشتیبانی چند ارز.', 'پایگاه داده ویژه.'],
+      eng: ['Currency Exchange System', 'Exchange currencies.', 'Handles many currencies.', 'Dedicated database.'],
+    },
+    { url: 'https://youtu.be/31AnoiGHQ2c', main: 'rep',
+      ckb: ['سیستەمی کۆگا و فرۆشتن بە وێنە', 'فرۆشتن و کۆگا.', 'وێنەی کاڵاکانیش هەیە.', 'ئاستێکی بەرزی ئێکسڵ.'],
+      bah: ['سیستەمێ کۆگە و فرۆتنێ ب وێنە', 'فرۆتن و کۆگە.', 'وێنێن کەلوپەلان ژی هەنە.', 'ئاستەکێ بلند یێ ئێکسڵ.'],
+      ara: ['نظام المخزن والمبيعات بالصور', 'المبيعات والمخزن.', 'يتضمن صور البضائع.', 'مستوى إكسل متقدم.'],
+      fa: ['سیستم انبار و فروش با تصویر', 'فروش و انبار.', 'همراه با تصویر کالا.', 'سطح بالای اکسل.'],
+      eng: ['Stock & Sales with Photos', 'Sales and stock.', 'Includes product photos.', 'Advanced Excel level.'],
+    },
+    { url: 'https://youtu.be/g-P6KoQUEnU', main: 'rep',
+      ckb: ['سیستەمی وەصڵ بە ڕیڵەیشن', 'دەفتەر وەصڵ.', 'گەشەپێدراو بە ڕیڵەیشن.', 'ئاستێکی بەرزی ئێکسڵ.'],
+      bah: ['سیستەمێ وەصڵان ب ڕیلەیشن', 'دەفتەرا وەصڵان.', 'پێشڤەبری ب ڕیلەیشن.', 'ئاستەکێ بلند یێ ئێکسڵ.'],
+      ara: ['نظام الوصولات بالعلاقات', 'دفتر الوصولات.', 'مطور بالعلاقات.', 'مستوى إكسل متقدم.'],
+      fa: ['سیستم رسید رابطه‌ای', 'دفتر رسید.', 'توسعه‌یافته با رابطه‌ها.', 'سطح بالای اکسل.'],
+      eng: ['Relational Receipt System', 'Receipt book.', 'Built with relations.', 'Advanced Excel level.'],
+    },
+    { url: 'https://youtu.be/ZamePhsZ5nk', main: 'hr',
+      ckb: ['سیستەمی کارمەندان و ژمێریاری', 'کاتی زیادە و پاداشت.', 'سزا و غیاب و مۆڵەت.', 'قائیمەی مووچەی مانگانە.'],
+      bah: ['سیستەمێ کارمەند و ژمێریاریێ', 'دەمێ زێدە و خەلات.', 'سزا و غیاب و مۆلەت.', 'لیستا مووچێ هەیڤانە.'],
+      ara: ['نظام الموظفين والمحاسبة', 'الوقت الإضافي والمكافآت.', 'العقوبات والغياب والإجازات.', 'قائمة الرواتب الشهرية.'],
+      fa: ['سیستم کارمندان و حسابداری', 'اضافه‌کاری و پاداش.', 'جریمه، غیبت و مرخصی.', 'لیست حقوق ماهانه.'],
+      eng: ['HR & Accounting System', 'Overtime and bonuses.', 'Penalties, absence, leave.', 'Monthly payroll.'],
+    },
+    { url: 'https://www.youtube.com/watch?v=9DGHrqSCtig&t=16s', main: 'acc',
+      ckb: ['سیستەمی ژمێریاری کارگە', 'تۆماری داتای ڕۆژانە.', 'مەسروفات و دەخیلە.', 'بەڕێوەبردنی قاسە.'],
+      bah: ['سیستەمێ ژمێریاریا کارگەهێ', 'تۆمارکرنا داتایێن ڕۆژانە.', 'خەرجی و دەخیلە.', 'برێڤەبرنا قاسێ.'],
+      ara: ['نظام محاسبة المعمل', 'تسجيل البيانات اليومية.', 'المصروفات والدخيلة.', 'إدارة القاصة.'],
+      fa: ['سیستم حسابداری کارگاه', 'ثبت داده روزانه.', 'هزینه‌ها و دخل.', 'مدیریت صندوق.'],
+      eng: ['Factory Accounting System', 'Daily data entry.', 'Expenses and takings.', 'Cash safe management.'],
+    },
+    { url: 'https://www.youtube.com/watch?v=DOOo3NsTfAg&t=14s', main: 'acc',
+      ckb: ['سیستەمی فاست فوود', 'تۆمار و فرۆشتنی خواردن.', 'فرۆشتن بە قەرز.', 'فرۆشتن بە کاش.'],
+      bah: ['سیستەمێ فاست فوودێ', 'تۆمار و فرۆتنا خوارنێ.', 'فرۆتن ب قەرز.', 'فرۆتن ب کاش.'],
+      ara: ['نظام الوجبات السريعة', 'تسجيل وبيع المأكولات.', 'البيع بالدين.', 'البيع النقدي.'],
+      fa: ['سیستم فست فود', 'ثبت و فروش غذا.', 'فروش نسیه.', 'فروش نقدی.'],
+      eng: ['Fast Food System', 'Record and sell food.', 'Credit sales.', 'Cash sales.'],
+    },
+    { url: 'https://www.youtube.com/watch?v=AoTc5_iRmQo', main: 'rep',
+      ckb: ['سیستەمی بەنزینخانە', 'تۆماری عەداد.', 'دەفتەری ڕۆژانە و ڕاپۆرت.', 'کۆگا و خەزان.'],
+      bah: ['سیستەمێ بەنزینخانێ', 'تۆمارکرنا عەدادی.', 'دەفتەرا ڕۆژانە و ڕاپۆرت.', 'کۆگە و خەزان.'],
+      ara: ['نظام محطة الوقود', 'تسجيل العدادات.', 'اليومية والتقارير.', 'المخزن والخزانات.'],
+      fa: ['سیستم پمپ بنزین', 'ثبت کنتور.', 'دفتر روزانه و گزارش.', 'انبار و مخازن.'],
+      eng: ['Fuel Station System', 'Meter readings.', 'Daily book and reports.', 'Stock and tanks.'],
+    },
+    { url: 'https://youtu.be/gyQgYp9MV0M', main: 'acc',
+      ckb: ['سیستەمی بەڕێوەبردنی پارە', 'بەڕێوەبردنی پارە.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+      bah: ['سیستەمێ برێڤەبرنا پارەی', 'برێڤەبرنا پارەی.', 'پڕۆگرامێ ئێکسڵ.', 'داتابەیسا MySQL Workbench.'],
+      ara: ['نظام إدارة الأموال', 'إدارة الأموال.', 'برنامج إكسل.', 'قاعدة MySQL Workbench.'],
+      fa: ['سیستم مدیریت پول', 'مدیریت پول.', 'برنامه اکسل.', 'پایگاه MySQL Workbench.'],
+      eng: ['Money Management System', 'Manage money.', 'Excel program.', 'MySQL Workbench database.'],
+    },
+    { url: 'https://youtu.be/g6u7TzT9Lxg', main: 'acc',
+      ckb: ['دەفتەر قەرز و مەسروفات', 'تۆماری قەرز و مەسروفات.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+      bah: ['دەفتەرا قەرز و خەرجیان', 'تۆمارکرنا قەرز و خەرجیان.', 'پڕۆگرامێ ئێکسڵ.', 'داتابەیسا MySQL Workbench.'],
+      ara: ['دفتر الديون والمصروفات', 'تسجيل الديون والمصروفات.', 'برنامج إكسل.', 'قاعدة MySQL Workbench.'],
+      fa: ['دفتر بدهی و هزینه‌ها', 'ثبت بدهی و هزینه.', 'برنامه اکسل.', 'پایگاه MySQL Workbench.'],
+      eng: ['Debt & Expenses Ledger', 'Record debts and expenses.', 'Excel program.', 'MySQL Workbench database.'],
+    },
+    { url: 'https://youtu.be/g6u7TzT9Lxg', main: 'acc',
+      ckb: ['سیستەمی کاشێری', 'فرۆشتن بە کاشێر.', 'پڕۆگرامی ئێکسڵ.', 'داتابەیسی MySQL Workbench.'],
+      bah: ['سیستەمێ کاشێریێ', 'فرۆتن ب کاشێر.', 'پڕۆگرامێ ئێکسڵ.', 'داتابەیسا MySQL Workbench.'],
+      ara: ['نظام الكاشير', 'البيع عبر الكاشير.', 'برنامج إكسل.', 'قاعدة MySQL Workbench.'],
+      fa: ['سیستم صندوق فروش', 'فروش با صندوق.', 'برنامه اکسل.', 'پایگاه MySQL Workbench.'],
+      eng: ['Cashier (POS) System', 'Cashier sales.', 'Excel program.', 'MySQL Workbench database.'],
+    },
   ];
 
-  const icons = { acc: ['fa-calculator', 'ژمێریاری'], hr: ['fa-users', 'HR'], rep: ['fa-chart-column', 'ڕاپۆرت'] };
+  const ui = {
+    ckb: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'بینینی وانەکە', prev: 'پێشوو', next: 'دواتر', play: 'وەستان / دەستپێکردن' },
+    bah: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'دیتنا وانەیێ', prev: 'یا بەرێ', next: 'یا دویڤدا', play: 'راوەستان / دەستپێکرن' },
+    ara: { acc: 'المحاسبة', hr: 'HR', rep: 'التقارير', go: 'مشاهدة الدرس', prev: 'السابق', next: 'التالي', play: 'إيقاف / تشغيل' },
+    fa:  { acc: 'حسابداری', hr: 'HR', rep: 'گزارش', go: 'مشاهده درس', prev: 'قبلی', next: 'بعدی', play: 'توقف / پخش' },
+    eng: { acc: 'Accounting', hr: 'HR', rep: 'Reports', go: 'Watch lesson', prev: 'Previous', next: 'Next', play: 'Pause / Play' }
+  };
+
+  const icons = { acc: 'fa-calculator', hr: 'fa-users', rep: 'fa-chart-column' };
   const N = systems.length;
   const stage = document.getElementById('xbStage');
   const count = document.getElementById('xbCount');
@@ -876,7 +1017,7 @@ function showFeedbackPage(page, shouldScroll = true) {
   const HOLD = 2200;   // ماوەی وەستان لە پێشەوە (میلی چرکە)
   const MOVE = 1600;   // ماوەی جوڵەی هێواش (میلی چرکە)
 
-  const cards = systems.map(([num, name, url, main, ...points], i) => {
+  const cards = systems.map(({ url, main }, i) => {
     // ئایکۆنی سەرەکی دەکەوێتە ناوەڕاست و گەورەترە
     const order = Object.keys(icons).filter(k => k !== main);
     order.splice(1, 0, main);
@@ -886,14 +1027,6 @@ function showFeedbackPage(page, shouldScroll = true) {
     a.target = '_blank';
     a.rel = 'noopener';
     a.draggable = false;
-    a.innerHTML =
-      `<span class="xb-num">${i + 1}</span>
-       <div class="xb-brand">Excel Binar</div>
-       <div class="xb-name">${name}</div>
-       <div class="xb-art">${order.map(k =>
-         `<span class="xb-ic xb-${k}${k === main ? ' main' : ''}"><i class="fa-solid ${icons[k][0]}"></i>${icons[k][1]}</span>`).join('')}</div>
-       <ul class="xb-list">${points.map(p => `<li>${p}</li>`).join('')}</ul>
-       <span class="xb-go"><i class="fa-brands fa-youtube"></i> بینینی وانەکە</span>`;
     a.addEventListener('click', e => {
       if (dragged) { e.preventDefault(); return; }
       const d = offset(i);
@@ -903,6 +1036,33 @@ function showFeedbackPage(page, shouldScroll = true) {
     stage.appendChild(a);
     return a;
   });
+
+  // دەقی کارتەکان بەپێی زمان
+  function updateSystemsLang(lang) {
+    if (!ui[lang]) lang = 'ckb';
+    const t = ui[lang];
+    cards.forEach((a, i) => {
+      const { main } = systems[i];
+      const [name, ...points] = systems[i][lang];
+      // ئایکۆنی سەرەکی دەکەوێتە ناوەڕاست و گەورەترە
+      const order = Object.keys(icons).filter(k => k !== main);
+      order.splice(1, 0, main);
+      a.dir = lang === 'eng' ? 'ltr' : 'rtl';
+      a.innerHTML =
+        `<span class="xb-num">${i + 1}</span>
+         <div class="xb-brand">Excel Binar</div>
+         <div class="xb-name">${name}</div>
+         <div class="xb-art">${order.map(k =>
+           `<span class="xb-ic xb-${k}${k === main ? ' main' : ''}"><i class="fa-solid ${icons[k]}"></i>${t[k]}</span>`).join('')}</div>
+         <ul class="xb-list">${points.map(p => `<li>${p}</li>`).join('')}</ul>
+         <span class="xb-go"><i class="fa-brands fa-youtube"></i> ${t.go}</span>`;
+    });
+    for (const [id, key] of [['xbPrev', 'prev'], ['xbNext', 'next'], ['xbPlay', 'play']]) {
+      document.getElementById(id).setAttribute('aria-label', t[key]);
+    }
+  }
+  window.updateSystemsLang = updateSystemsLang;
+  updateSystemsLang(currentLang);
 
   let pos = 0, from = 0, to = 0, start = null, wait = 0, last = null;
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
