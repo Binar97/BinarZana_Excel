@@ -53,20 +53,6 @@ body {
     animation: fadeIn 0.8s forwards;
 }
 
-/* دەرکەوتنی نەرمی بەشەکان لەکاتی سکرۆڵکردن (فەید) */
-.reveal-on-scroll {
-    opacity: 0;
-    transform: translateY(34px);
-    filter: blur(6px);
-    transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1), filter 1s ease;
-    will-change: opacity, transform, filter;
-}
-.reveal-on-scroll.in-view {
-    opacity: 1;
-    transform: none;
-    filter: none;
-}
-
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.3s; }
@@ -2063,9 +2049,9 @@ body {
 .xb .pg-ring{position:absolute;inset:-1em;border:1px dashed rgba(128,0,0,.45);border-radius:50%;animation:xbSpin 24s linear infinite}
 @keyframes xbSpin{to{transform:rotate(360deg)}}
 .xb .pg-name{position:relative;z-index:1;margin-top:1.5em;min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-size:1.55em;font-weight:800;line-height:1.55;color:#2c1810}
+  font-size:max(1.55em,11.5px);font-weight:800;line-height:1.55;color:#2c1810}
 .xb .pg-chip{position:relative;z-index:1;margin-top:.4em;display:inline-flex;align-items:center;gap:.5em;padding:.35em 1.1em;border-radius:2em;
-  font-size:1em;font-weight:700;color:#fff;box-shadow:0 .3em .8em rgba(128,0,0,.25)}
+  font-size:max(1em,8.5px);font-weight:700;color:#fff;box-shadow:0 .3em .8em rgba(128,0,0,.25)}
 .xb .pg-num{position:relative;z-index:1;margin-top:auto;font-size:1.3em;font-weight:800;color:#800000;direction:ltr;font-family:'Nunito',system-ui,sans-serif}
 .xb .pg-num small{font-size:.75em;color:#b9a89c;margin-inline-start:.15em}
 
@@ -2082,16 +2068,16 @@ body {
 .xb .pg-ribbon{position:absolute;top:-1px;inset-inline-end:1.5em;width:1.7em;height:4.4em;background:linear-gradient(180deg,#a31515,#700000);
   clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 .3em .5em rgba(0,0,0,.3)}
 .xb .pg-tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.45em}
-.xb .pg-tab{display:inline-flex;align-items:center;gap:.4em;padding:.3em .75em;border-radius:2em;font-size:.88em;font-weight:700;
+.xb .pg-tab{display:inline-flex;align-items:center;gap:.4em;padding:.3em .75em;border-radius:2em;font-size:max(.88em,7.8px);font-weight:700;
   color:#7a665c;border:1px solid #ecd3c4}
 .xb .pg-tab:not(.on){background:#fff}
 .xb .pg-tab.on{color:#fff;border-color:transparent;box-shadow:0 .25em .6em rgba(128,0,0,.28)}
 .xb .pg-list{position:relative;z-index:1;list-style:none;margin-top:2.2em;display:flex;flex-direction:column;gap:1.3em}
-.xb .pg-list li{display:flex;align-items:flex-start;gap:.75em;font-size:1.1em;font-weight:700;line-height:1.65;color:#3b2a22}
+.xb .pg-list li{display:flex;align-items:flex-start;gap:.75em;font-size:max(1.1em,9px);font-weight:700;line-height:1.65;color:#3b2a22}
 .xb .pg-list li i{flex:none;width:1.8em;height:1.8em;margin-top:.1em;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:#800000;color:#fff;font-size:.75em;box-shadow:0 .25em .5em rgba(128,0,0,.3)}
 .xb .pg-go{position:relative;z-index:1;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;
-  padding:.85em 1em;border-radius:.9em;font-size:1.05em;font-weight:800;color:#fff;text-decoration:none;
+  padding:.85em 1em;border-radius:.9em;font-size:max(1.05em,9px);font-weight:800;color:#fff;text-decoration:none;
   background:linear-gradient(135deg,#a31515,#800000);box-shadow:0 .4em 1em rgba(128,0,0,.38)}
 .xb .pg-go::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:xbShine 3.2s ease-in-out infinite}
