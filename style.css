@@ -746,10 +746,16 @@ body {
 .p-badge-item span, .p-badge-item div { white-space: normal; word-break: break-word; }
 
 /* 📱 دوو دانە لە هەر ڕیزێک، بچووکتر، و بێ چوونە دێڕی تر */
-.profile-badges-grid { gap: 7px; }
+.profile-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.profile-badges-grid .p-tutor { grid-column: 1 / -1; }
 .p-badge-item {
-    flex: 0 0 calc(50% - 3.5px);
-    max-width: calc(50% - 3.5px);
+    flex: none;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
     gap: 5px;
     padding: 4px 8px 4px 4px;
