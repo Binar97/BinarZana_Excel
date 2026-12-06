@@ -1,8 +1,17 @@
+// ============================================================
+// ⚙️ ڕێکخستنی بەشی گەڕان بەدوای فەنکشنەکان
+// 1 = لە وێبسایتەکەدا دەربکەوێت
+// 2 = لە وێبسایتەکەدا دەرنەکەوێت
+// ============================================================
+const SHOW_FUNCTIONS_SEARCH = 2;
+
 const translations = {
     ckb: {
         dir: 'rtl',
         mainTitle: 'بینەر زانا خدر',
         eduTitle: 'بڕوانامە و شارەزاییەکان',
+        tutorTitle: 'مامۆستای تایبەت بە وانە وتنەوە',
+        tutorPoints: ["بۆ <b>وانە وتنەوە</b> لە <b>فێرگەکان</b> بە <b>مەنهەجی تایبەت</b> بەخۆم.", "مەنهەجەکەم <b>دروستکراوی بازاڕی کاری کوردستانە</b> و لە <b>ئەزموونی خۆمەوە</b> هاتۆتە بوون."],
         badges: [
             '<i class="fa-solid fa-graduation-cap" style="color: #7c3aed; background: #f3e8ff;"></i> <span>دەرچووی کارگــێڕی کار</span>',
             '<i class="fa-solid fa-users-gear" style="color: #9333ea; background: #fae8ff;"></i> <span>سەرچاوە مرۆییەکان (HR)</span>',
@@ -69,6 +78,8 @@ const translations = {
         dir: 'rtl',
         mainTitle: 'بینەر زانا خدر',
         eduTitle: 'باوەرنامە و شارەزایی',
+        tutorTitle: 'مامۆستایێ تایبەت بۆ وانەگوتنێ',
+        tutorPoints: ["بۆ <b>وانەگوتنێ</b> د <b>فێرگەهان</b> دا ب <b>مەنهەجێ تایبەت</b> یێ خۆ.", "مەنهەجێ من <b>بۆ بازارێ کارێ یێ کوردستانێ</b> هاتیە چێکرن و ژ <b>ئەزموونا من</b> یا تایبەت پەیدا بوویە."],
         badges: [
             '<i class="fa-solid fa-graduation-cap" style="color: #7c3aed; background: #f3e8ff;"></i> <span>دەرچوویێ رێڤەبەرییا کار</span>',
             '<i class="fa-solid fa-users-gear" style="color: #9333ea; background: #fae8ff;"></i> <span>ژێدەرێن مرۆڤی (HR)</span>',
@@ -135,6 +146,8 @@ const translations = {
         dir: 'rtl',
         mainTitle: 'بينر زانا خدر',
         eduTitle: 'التعليم والمهارات',
+        tutorTitle: 'مدرّس خصوصي لتقديم الدروس',
+        tutorPoints: ["لتدريس <b>الدروس</b> في <b>المدارس</b> بـ<b>منهج خاص</b> من تصميمي.", "منهجي <b>مبني على سوق العمل في كردستان</b>، وقد نشأ من <b>تجربتي الشخصية</b>."],
         badges: [
             '<i class="fa-solid fa-graduation-cap" style="color: #7c3aed; background: #f3e8ff;"></i> <span>خريج إدارة أعمال</span>',
             '<i class="fa-solid fa-users-gear" style="color: #9333ea; background: #fae8ff;"></i> <span>الموارد البشرية (HR)</span>',
@@ -201,6 +214,8 @@ const translations = {
         dir: 'rtl',
         mainTitle: 'بینر زانا خدر',
         eduTitle: 'تحصیلات و مهارت‌ها',
+        tutorTitle: 'مدرس خصوصی تدریس',
+        tutorPoints: ["برای <b>تدریس</b> در <b>مدارس</b> با <b>برنامه‌ی ویژه‌ی</b> خودم.", "برنامه‌ی من <b>بر اساس بازار کار کردستان</b> طراحی شده و از <b>تجربه‌ی شخصی‌ام</b> شکل گرفته است."],
         badges: [
             '<i class="fa-solid fa-graduation-cap" style="color: #7c3aed; background: #f3e8ff;"></i> <span>فارغ التحصیل مدیریت بازرگانی</span>',
             '<i class="fa-solid fa-users-gear" style="color: #9333ea; background: #fae8ff;"></i> <span>منابع انسانی (HR)</span>',
@@ -267,6 +282,8 @@ const translations = {
         dir: 'ltr',
         mainTitle: 'Binar Zana Khdir',
         eduTitle: 'Education & Skills',
+        tutorTitle: 'Private Tutor',
+        tutorPoints: ["Teaching <b>lessons</b> in <b>schools</b> with my own <b>special curriculum</b>.", "My curriculum is <b>built around the Kurdistan job market</b> and comes from <b>my own experience</b>."],
         badges: [
             '<i class="fa-solid fa-graduation-cap" style="color: #7c3aed; background: #f3e8ff;"></i> <span>Business Administration Graduate</span>',
             '<i class="fa-solid fa-users-gear" style="color: #9333ea; background: #fae8ff;"></i> <span>Human Resources (HR)</span>',
@@ -554,7 +571,21 @@ function setLanguage(lang) {
     });
 
     const badgesContainer = document.getElementById('badges-container');
-    badgesContainer.innerHTML = data.badges.map(item => `<div class="p-badge-item">${item}</div>`).join('');
+    const pointsHTML = (data.tutorPoints || []).map(t =>
+        `<li><span class="pt-dot"></span><span class="pt-text">${t}</span></li>`).join('');
+    const tutorHTML = data.tutorTitle ? `
+        <div class="p-tutor">
+            <div class="p-tutor-medal">
+                <span class="p-tutor-ring"></span>
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div class="p-tutor-ribbon">
+                <span class="p-tutor-text">${data.tutorTitle}</span>
+                <i class="fa-solid fa-circle-check p-tutor-check"></i>
+            </div>
+            <ul class="p-tutor-points">${pointsHTML}</ul>
+        </div>` : '';
+    badgesContainer.innerHTML = tutorHTML + data.badges.map(item => `<div class="p-badge-item">${item}</div>`).join('');
 
     const arrowIcons = document.querySelectorAll('.arrow-icon');
     arrowIcons.forEach(icon => {
@@ -637,23 +668,50 @@ window.addEventListener('load', () => {
     }, 1000);
 });
 
+// وشەکانی نێوان ** ** بۆڵد دەبن
 const typewriterTexts = {
-    ckb: "تکایە کلیک لە هەر ئایکۆنێکی خوارەوە بکە بۆ پەیوەندیکردن بە منەوە",
-    bah: "تکایە کلیک ل هەر ئایکۆنەکەی ل خوارێ بکە ژ بۆ پەیوەندیکرنا ب من ڕا",
-    ara: "انقر على أي من الأيقونات أدناه للتواصل معي",
-    fa: "برای ارتباط با من روی یکی از آیکون‌های زیر کلیک کنید",
-    eng: "Click any icon below to connect with me"
+    ckb: "تکایە کلیک لە هەر **ئایکۆنێکی خوارەوە** بکە بۆ **پەیوەندیکردن** بە منەوە",
+    bah: "تکایە کلیک ل هەر **ئایکۆنەکەی ل خوارێ** بکە ژ بۆ **پەیوەندیکرنا** ب من ڕا",
+    ara: "انقر على أي من **الأيقونات أدناه** من أجل **التواصل** معي",
+    fa: "برای **ارتباط** با من روی یکی از **آیکون‌های زیر** کلیک کنید",
+    eng: "Click any **icon below** to **connect** with me"
 };
+
+// دەقەکە دەکاتە پیتە بە پیت لەگەڵ زانیاری بۆڵد
+function parseTypewriter(raw) {
+    const chars = [];
+    let bold = false;
+    for (let i = 0; i < raw.length; i++) {
+        if (raw.startsWith('**', i)) { bold = !bold; i++; continue; }
+        chars.push({ ch: raw[i], bold });
+    }
+    return chars;
+}
+function escapeHTML(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function renderTypewriter(chars, count) {
+    let html = '', buf = '', cur = null;
+    const flush = () => { if (buf) html += cur ? `<b>${escapeHTML(buf)}</b>` : escapeHTML(buf); buf = ''; };
+    for (let i = 0; i < count; i++) {
+        if (cur !== chars[i].bold) { flush(); cur = chars[i].bold; }
+        buf += chars[i].ch;
+    }
+    flush();
+    return html;
+}
 
 let twIndex = 0;
 let isDeleting = false;
 let twTimeout = null;
 
+const TW_TYPE_SPEED = 130;    // خێرایی تایپکردن (پێشتر ٨٠) - زیاتری بکەیت هێواشتر دەبێت
+const TW_DELETE_SPEED = 55;   // خێرایی سڕینەوە (پێشتر ٤٠)
+const TW_HOLD = 3200;         // ماوەی وەستان دوای تەواوبوونی دەقەکە
+
 function runTypewriter() {
     const textEl = document.getElementById('typewriter-text');
     if (!textEl) return;
 
-    const fullText = typewriterTexts[currentLang] || typewriterTexts['ckb'];
+    const chars = parseTypewriter(typewriterTexts[currentLang] || typewriterTexts['ckb']);
 
     if (isDeleting) {
         twIndex--;
@@ -661,16 +719,16 @@ function runTypewriter() {
         twIndex++;
     }
 
-    textEl.innerText = fullText.substring(0, twIndex);
+    textEl.innerHTML = renderTypewriter(chars, Math.max(0, Math.min(twIndex, chars.length)));
 
-    let speed = isDeleting ? 40 : 80;
+    let speed = isDeleting ? TW_DELETE_SPEED : TW_TYPE_SPEED;
 
-    if (!isDeleting && twIndex === fullText.length) {
-        speed = 2500;
+    if (!isDeleting && twIndex >= chars.length) {
+        speed = TW_HOLD;
         isDeleting = true;
-    } else if (isDeleting && twIndex === 0) {
+    } else if (isDeleting && twIndex <= 0) {
         isDeleting = false;
-        speed = 500;
+        speed = 700;
     }
 
     twTimeout = setTimeout(runTypewriter, speed);
@@ -773,6 +831,10 @@ function updateVideoSearchLang(lang) {
 }
 
 document.getElementById('videoSearchInput')?.addEventListener('input', renderVideoResults);
+
+// پیشاندان یان شاردنەوەی بەشی گەڕان بەپێی SHOW_FUNCTIONS_SEARCH
+const videoSearchSection = document.getElementById('videoSearchSection');
+if (videoSearchSection) videoSearchSection.style.display = (SHOW_FUNCTIONS_SEARCH === 1) ? '' : 'none';
 
 
 // ============================================================
@@ -1000,144 +1062,243 @@ function showFeedbackPage(page, shouldScroll = true) {
   ];
 
   const ui = {
-    ckb: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'بینینی وانەکە', prev: 'پێشوو', next: 'دواتر', play: 'وەستان / دەستپێکردن' },
-    bah: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'دیتنا وانەیێ', prev: 'یا بەرێ', next: 'یا دویڤدا', play: 'راوەستان / دەستپێکرن' },
-    ara: { acc: 'المحاسبة', hr: 'HR', rep: 'التقارير', go: 'مشاهدة الدرس', prev: 'السابق', next: 'التالي', play: 'إيقاف / تشغيل' },
-    fa:  { acc: 'حسابداری', hr: 'HR', rep: 'گزارش', go: 'مشاهده درس', prev: 'قبلی', next: 'بعدی', play: 'توقف / پخش' },
-    eng: { acc: 'Accounting', hr: 'HR', rep: 'Reports', go: 'Watch lesson', prev: 'Previous', next: 'Next', play: 'Pause / Play' }
+    ckb: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'بینینی وانەکە', sys: 'سیستەم', prev: 'پێشوو', next: 'دواتر', play: 'وەستان / دەستپێکردن' },
+    bah: { acc: 'ژمێریاری', hr: 'HR', rep: 'ڕاپۆرت', go: 'دیتنا وانەیێ', sys: 'سیستەم', prev: 'یا بەرێ', next: 'یا دویڤدا', play: 'راوەستان / دەستپێکرن' },
+    ara: { acc: 'المحاسبة', hr: 'HR', rep: 'التقارير', go: 'مشاهدة الدرس', sys: 'نظام', prev: 'السابق', next: 'التالي', play: 'إيقاف / تشغيل' },
+    fa:  { acc: 'حسابداری', hr: 'HR', rep: 'گزارش', go: 'مشاهده درس', sys: 'سیستم', prev: 'قبلی', next: 'بعدی', play: 'توقف / پخش' },
+    eng: { acc: 'Accounting', hr: 'HR', rep: 'Reports', go: 'Watch lesson', sys: 'Systems', prev: 'Previous', next: 'Next', play: 'Pause / Play' }
   };
 
   const icons = { acc: 'fa-calculator', hr: 'fa-users', rep: 'fa-chart-column' };
   const N = systems.length;
   const stage = document.getElementById('xbStage');
+  const box = document.getElementById('xb');
   const count = document.getElementById('xbCount');
   const playBtn = document.getElementById('xbPlay');
+  const leftBtn = document.getElementById('xbPrev');
+  const rightBtn = document.getElementById('xbNext');
   if (!stage) return;
 
-  const HOLD = 2200;   // ماوەی وەستان لە پێشەوە (میلی چرکە)
-  const MOVE = 1600;   // ماوەی جوڵەی هێواش (میلی چرکە)
+  const HOLD = 3400;     // ماوەی وەستان لەسەر هەر پەڕەیەک (میلی چرکە)
+  const FIRST_GAP = 900; // دوای کردنەوەی بەرگ
+  const pad = n => String(n).padStart(2, '0');
 
-  const cards = systems.map(({ url, main }, i) => {
-    // ئایکۆنی سەرەکی دەکەوێتە ناوەڕاست و گەورەترە
-    const order = Object.keys(icons).filter(k => k !== main);
-    order.splice(1, 0, main);
-    const a = document.createElement('a');
-    a.className = 'xb-card';
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.draggable = false;
-    a.addEventListener('click', e => {
-      if (dragged) { e.preventDefault(); return; }
-      const d = offset(i);
-      if (Math.abs(d) > 0.5) { e.preventDefault(); go(Math.round(pos + d)); }
+  // ---------- ڕووناکی و درەوشانەوە ----------
+  const fx = document.createElement('div');
+  fx.className = 'xb-fx';
+  let sparks = '';
+  for (let i = 0; i < 14; i++) {
+    sparks += `<span class="xb-spark" style="left:${(i * 37 + 11) % 96 + 2}%;top:${(i * 53 + 17) % 80 + 8}%;animation-delay:${(i * 0.7) % 5}s;animation-duration:${3.5 + (i % 4)}s"></span>`;
+  }
+  fx.innerHTML = '<span class="xb-glow"></span><span class="xb-beam"></span>' + sparks;
+  box.prepend(fx);
+
+  // ---------- پەڕتووکەکە ----------
+  const book = document.createElement('div');
+  book.className = 'bk closed';
+  book.dataset.dir = 'rtl';
+  book.innerHTML = '<div class="bk-shadow"></div><div class="bk-pages"><div class="bk-board"></div><div class="bk-base l"></div><div class="bk-base r"></div></div>';
+  stage.appendChild(book);
+  const pagesEl = book.querySelector('.bk-pages');
+
+  // هەر گەڵایەک دوو ڕووی هەیە: ڕووی پێشەوە (f) و ڕووی دواوە (b)
+  const leaves = [];
+  for (let k = 0; k <= N; k++) {
+    const el = document.createElement('div');
+    el.className = 'bk-leaf' + (k === 0 ? ' cov' : '');
+    el.innerHTML = '<div class="bk-face f"></div><div class="bk-face b"></div>';
+    pagesEl.appendChild(el);
+    leaves.push({ el, f: el.children[0], b: el.children[1] });
+  }
+
+  function coverHTML(t) {
+    return `<div class="cv"><span class="cv-brand">Excel Binar</span><span class="cv-22">${N}</span><span class="cv-lbl">${t.sys}</span><i class="fa-solid fa-book-open cv-ic"></i></div>`;
+  }
+  function introHTML(i, lang, t) {
+    const { main } = systems[i];
+    const name = systems[i][lang][0];
+    return `<div class="pg-in">
+      <span class="pg-wm">${pad(i + 1)}</span>
+      <div class="pg-top"><span class="pg-brand">Excel Binar</span><span class="pg-orn"></span></div>
+      <div class="pg-badge xb-${main}"><span class="pg-ring"></span><i class="fa-solid ${icons[main]}"></i></div>
+      <div class="pg-name">${name}</div>
+      <span class="pg-chip xb-${main}"><i class="fa-solid ${icons[main]}"></i>${t[main]}</span>
+      <div class="pg-num">${pad(i + 1)}<small>/${N}</small></div>
+    </div>`;
+  }
+  function detailHTML(i, lang, t) {
+    const { url, main } = systems[i];
+    const points = systems[i][lang].slice(1);
+    return `<div class="pg-de">
+      <span class="pg-ribbon"></span>
+      <div class="pg-tabs">${Object.keys(icons).map(k =>
+        `<span class="pg-tab xb-${k}${k === main ? ' on' : ''}"><i class="fa-solid ${icons[k]}"></i>${t[k]}</span>`).join('')}</div>
+      <ul class="pg-list">${points.map(p => `<li><i class="fa-solid fa-check"></i><span>${p}</span></li>`).join('')}</ul>
+      <a class="pg-go" href="${url}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> ${t.go}</a>
+    </div>`;
+  }
+
+  let curLang = 'ckb';
+  let p = 0;               // ژمارەی ئەو گەڵایانەی هەڵگەڕاونەتەوە (٠ = داخراو)
+  let playing = true;   // هەمیشە ئۆن بێت و پەڕەکان خۆکار بگۆڕێن
+  let hover = false, busy = false, timer = null;
+
+  function fill(lang) {
+    const t = ui[lang];
+    leaves.forEach((L, k) => {
+      L.f.innerHTML = k === 0 ? coverHTML(t) : detailHTML(k - 1, lang, t);
+      L.b.innerHTML = k < N ? introHTML(k, lang, t) : '';
     });
-    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(Math.round(pos + offset(i))); });
-    stage.appendChild(a);
-    return a;
-  });
+  }
 
-  // دەقی کارتەکان بەپێی زمان
+  function render() {
+    leaves.forEach((L, k) => {
+      const flipped = k < p;
+      L.el.classList.toggle('flipped', flipped);
+      L.el.style.zIndex = flipped ? k + 1 : N + 2 - k;
+      const a = L.f.querySelector('a');
+      if (a) a.tabIndex = (k === p) ? 0 : -1;
+    });
+    book.classList.toggle('closed', p === 0);
+    count.textContent = `${Math.max(p, 1)} / ${N}`;
+  }
+
+  function layout() {
+    const W = stage.clientWidth || 360;
+    const P = Math.max(136, Math.min(196, (W - 56) / 2));
+    const H = P * 1.45;
+    book.style.setProperty('--P', P + 'px');
+    book.style.setProperty('--u', P / 200);
+    book.style.height = H + 'px';
+    stage.style.height = (H + 56) + 'px';
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || hover || busy) return;
+    timer = setTimeout(next, p === 0 ? FIRST_GAP : HOLD);
+  }
+
+  function next() {
+    if (busy) return;
+    if (p >= N) rewind(); else { p++; render(); }
+    schedule();
+  }
+  function prev() {
+    if (busy || p <= 0) return;
+    p--; render(); schedule();
+  }
+  // دوای کۆتا پەڕە: پەڕەکان بە خێرایی دەگەڕێنەوە و بەرگەکە دادەخرێت، پاشان دووبارە دەکرێتەوە
+  function rewind() {
+    busy = true;
+    book.classList.add('fast');
+    const from = p;
+    for (let i = from - 1; i >= 0; i--) {
+      setTimeout(() => { p = i; render(); }, (from - 1 - i) * 80);
+    }
+    setTimeout(() => { book.classList.remove('fast'); busy = false; schedule(); }, (from - 1) * 80 + 1200);
+  }
+
+  function wireNav() {
+    const t = ui[curLang];
+    const rtl = book.dataset.dir === 'rtl';
+    // لە زمانە ڕاست بۆ چەپەکان دوگمەی چەپ = پەڕەی دواتر
+    leftBtn.onclick = rtl ? next : prev;
+    rightBtn.onclick = rtl ? prev : next;
+    leftBtn.setAttribute('aria-label', rtl ? t.next : t.prev);
+    rightBtn.setAttribute('aria-label', rtl ? t.prev : t.next);
+    playBtn.setAttribute('aria-label', t.play);
+  }
+
   function updateSystemsLang(lang) {
     if (!ui[lang]) lang = 'ckb';
-    const t = ui[lang];
-    cards.forEach((a, i) => {
-      const { main } = systems[i];
-      const [name, ...points] = systems[i][lang];
-      // ئایکۆنی سەرەکی دەکەوێتە ناوەڕاست و گەورەترە
-      const order = Object.keys(icons).filter(k => k !== main);
-      order.splice(1, 0, main);
-      a.dir = lang === 'eng' ? 'ltr' : 'rtl';
-      a.innerHTML =
-        `<span class="xb-num">${i + 1}</span>
-         <div class="xb-brand">Excel Binar</div>
-         <div class="xb-name">${name}</div>
-         <div class="xb-art">${order.map(k =>
-           `<span class="xb-ic xb-${k}${k === main ? ' main' : ''}"><i class="fa-solid ${icons[k]}"></i>${t[k]}</span>`).join('')}</div>
-         <ul class="xb-list">${points.map(p => `<li>${p}</li>`).join('')}</ul>
-         <span class="xb-go"><i class="fa-brands fa-youtube"></i> ${t.go}</span>`;
-    });
-    for (const [id, key] of [['xbPrev', 'prev'], ['xbNext', 'next'], ['xbPlay', 'play']]) {
-      document.getElementById(id).setAttribute('aria-label', t[key]);
-    }
+    curLang = lang;
+    book.classList.add('noanim');
+    book.dataset.dir = lang === 'eng' ? 'ltr' : 'rtl';
+    fill(lang);
+    wireNav();
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove('noanim')));
   }
   window.updateSystemsLang = updateSystemsLang;
-  updateSystemsLang(currentLang);
-
-  let pos = 0, from = 0, to = 0, start = null, wait = 0, last = null;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hover = false, dragX = null, dragPos = 0, dragged = false;
-
-  // دووری کارتەکە لە پێشەوە: لە -3 تا N-3، بۆیە شەش دانە (-2 تا 3) هەمیشە دیارن
-  function offset(i) { return ((((i - pos + 3) % N) + N) % N) - 3; }
-
-  function draw() {
-    const W = stage.clientWidth;
-    const base = Math.min(1, Math.max(0.8, W / 460));      // قەبارە بەپێی شاشە
-    const cw = 200 * base;
-    const half = W / 2 - 6;
-    const scaleAt = x => 1 - 0.11 * Math.min(x, 3.5);
-    // دوورترین کارت (3) بە تەواوی لەناو شاشەکەدا بمێنێتەوە
-    const reach = Math.max(0, Math.min(half - cw * scaleAt(3) / 2, 470));
-    const shift = reach / 12;                              // هاوسەنگکردنی ٢ لای چەپ و ٣ لای ڕاست
-    cards.forEach((c, i) => {
-      const d = offset(i), x = Math.abs(d);
-      const spread = Math.sign(d) * Math.pow(Math.min(x, 3.5) / 3, 0.8) * reach;
-      const alpha = d < -2 ? 1 + (d + 2) : d > 3 ? 4 - d : 1;
-      const o = Math.max(0, Math.min(1, alpha));
-      c.style.transform = `translateX(${-100 + spread - shift}px) scale(${base * scaleAt(x)})`;
-      c.style.opacity = o;
-      c.style.visibility = o < 0.01 ? 'hidden' : 'visible';
-      c.style.zIndex = 100 - Math.round(x * 10);
-      c.style.filter = x < 0.5 ? 'none' : `blur(${Math.min(x - 0.5, 2) * 0.7}px)`;
-      c.tabIndex = x < 0.5 ? 0 : -1;
-      c.classList.toggle('front', x < 0.5);
-    });
-    stage.style.height = (150 + 150 * base + 20) + 'px';
-    const front = ((Math.round(pos) % N) + N) % N;
-    count.textContent = `${front + 1} / ${N}`;
-  }
-
-  function go(target) { from = pos; to = target; start = performance.now(); wait = 0; }
-
-  function tick(now) {
-    const dt = last === null ? 0 : Math.min(now - last, 100);
-    last = now;
-    if (dragX === null) {
-      if (start !== null) {
-        const t = Math.max(0, Math.min(1, (now - start) / MOVE));
-        pos = from + (to - from) * (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-        if (t === 1) start = null;
-      } else if (playing && !hover) {
-        wait += dt;
-        if (wait >= HOLD) go(Math.round(pos) + 1);
-      }
-    }
-    draw();
-    requestAnimationFrame(tick);
-  }
 
   function setIcon() { playBtn.innerHTML = `<i class="fa-solid ${playing ? 'fa-pause' : 'fa-play'}"></i>`; }
-  playBtn.onclick = () => { playing = !playing; setIcon(); };
-  document.getElementById('xbPrev').onclick = () => go(Math.round(start !== null ? to : pos) - 1);
-  document.getElementById('xbNext').onclick = () => go(Math.round(start !== null ? to : pos) + 1);
+  playBtn.onclick = () => { playing = !playing; setIcon(); schedule(); };
 
-  // ماوس لەسەر کارت = وەستان
-  stage.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') hover = !!e.target.closest('.xb-card'); });
-  stage.addEventListener('pointerleave', () => { hover = false; });
+  // کلیک لەسەر پەڕە = گۆڕینی پەڕە
+  stage.addEventListener('click', e => {
+    if (moved) { moved = false; return; }
+    if (e.target.closest('a')) return;
+    const face = e.target.closest('.bk-face');
+    if (!face) return;
+    const k = leaves.findIndex(L => L.f === face || L.b === face);
+    if (k < 0) return;
+    (k < p ? prev : next)();
+  });
 
   // ڕاکێشان بە پەنجە یان ماوس
-  stage.addEventListener('pointerdown', e => { dragX = e.clientX; dragPos = pos; dragged = false; start = null; });
-  window.addEventListener('pointermove', e => {
-    if (dragX === null) return;
-    const dx = e.clientX - dragX;
-    if (Math.abs(dx) > 8) dragged = true;
-    if (dragged) pos = dragPos - dx / 80;
+  let sx = null, moved = false;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; });
+  window.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) {
+      moved = true;
+      const rtl = book.dataset.dir === 'rtl';
+      ((rtl ? dx > 0 : dx < 0) ? next : prev)();
+    }
   });
-  const end = () => { if (dragX === null) return; dragX = null; go(Math.round(pos)); };
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
+  window.addEventListener('pointercancel', () => { sx = null; });
 
+  // ماوس لەسەر پەڕتووکەکە = وەستان
+  stage.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { hover = true; clearTimeout(timer); } });
+  stage.addEventListener('pointerleave', () => { hover = false; schedule(); });
+  window.addEventListener('resize', layout);
+
+  layout();
+  updateSystemsLang(currentLang);
   setIcon();
-  requestAnimationFrame(tick);
+  // یەکسەر دوای کردنەوەی وێبسایتەکە بەرگەکە دەکرێتەوە و پەڕەکان خۆکار دەگۆڕێن
+  setTimeout(() => { p = 1; render(); schedule(); }, 450);
+})();
+
+
+// ============================================================
+// 🌫️ دەرکەوتنی نەرمی بەشەکان (فەید) کاتێک بۆ خوارەوە دەچیتە خوارێ
+// ============================================================
+(function () {
+  function initScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const targets = Array.from(document.querySelectorAll('.animate-up')).filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.top > vh * 0.92 || r.bottom < 0;       // تەنها ئەوانەی هێشتا نەبینراون
+    });
+    if (!targets.length) return;
+
+    targets.forEach(el => {
+      el.classList.remove('animate-up');
+      el.classList.add('reveal-on-scroll');
+    });
+
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting);
+      visible.forEach((entry, i) => {
+        const el = entry.target;
+        const delay = i * 110;
+        el.style.transitionDelay = delay + 'ms';
+        el.classList.add('in-view');
+        io.unobserve(el);
+        // دوای تەواوبوونی فەیدەکە، چینەکان لادەبرێن تا ستایلی ئاسایی کار بکات
+        setTimeout(() => {
+          el.classList.remove('reveal-on-scroll', 'in-view');
+          el.style.transitionDelay = '';
+        }, 1300 + delay);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    targets.forEach(el => io.observe(el));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initScrollReveal);
+  else initScrollReveal();
 })();
