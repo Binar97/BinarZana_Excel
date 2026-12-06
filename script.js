@@ -587,6 +587,8 @@ function setLanguage(lang) {
         </div>` : '';
     badgesContainer.innerHTML = tutorHTML + data.badges.map(item => `<div class="p-badge-item">${item}</div>`).join('');
 
+    fitBadges();
+
     const arrowIcons = document.querySelectorAll('.arrow-icon');
     arrowIcons.forEach(icon => {
         if (data.dir === 'ltr') {
@@ -615,6 +617,27 @@ function setLanguage(lang) {
     isDeleting = false;
     runTypewriter();
 }
+
+// نووسینی بادجەکان خۆکار بچووک دەکاتەوە تا لە یەک دێڕدا بگونجێن
+function fitBadges() {
+    const spans = document.querySelectorAll('#badges-container .p-badge-item > span');
+    if (!spans.length) return;
+    spans.forEach(s => { s.style.fontSize = ''; });
+    let size = parseFloat(getComputedStyle(spans[0]).fontSize) || 12;
+    let min = size;
+    spans.forEach(s => {
+        let cur = size;
+        s.style.fontSize = cur + 'px';
+        while (s.scrollWidth > s.clientWidth + 0.5 && cur > 7) {
+            cur -= 0.5;
+            s.style.fontSize = cur + 'px';
+        }
+        if (cur < min) min = cur;
+    });
+    spans.forEach(s => { s.style.fontSize = min + 'px'; });
+}
+window.addEventListener('resize', fitBadges);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBadges);
 
 document.addEventListener('DOMContentLoaded', () => {
     setLanguage('ckb');
