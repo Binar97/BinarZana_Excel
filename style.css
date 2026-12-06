@@ -440,6 +440,9 @@ body {
 
 /* 🌟 بەشی بڕوانامە و شارەزاییەکان (دیزاینی کارتی پرۆفایل) 🌟 */
 .profile-badges-box {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    max-width: 100%;
     position: relative;
     width: 100%;
     padding: 0 14px 18px;
@@ -460,6 +463,7 @@ body {
     align-items: flex-start;
     justify-content: center;
     gap: 10px;
+    direction: ltr;
     margin: 0 -14px;
     padding: 16px 14px 52px;
     border: 0;
@@ -478,7 +482,8 @@ body {
 .badge-row-title::before,
 .badge-row-title::after {
     content: '';
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 12px;
     max-width: 46px;
     height: 1px;
     margin-top: .8em;
@@ -680,9 +685,9 @@ body {
 .pt-text b {
     font-weight: 900;
     color: #800000;
-    background: linear-gradient(transparent 62%, rgba(212, 163, 115, .45) 62%);
-    padding: 0 2px;
-    border-radius: 2px;
+    background: linear-gradient(transparent 72%, rgba(212, 163, 115, .5) 72%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 @keyframes ptIn {
     0% { opacity: 0; transform: translateY(16px) scale(.96); }
@@ -761,12 +766,12 @@ body {
     z-index: 2;
     pointer-events: none;
     background:
-        radial-gradient(circle, #fff 0 1.2px, rgba(255, 230, 170, .85) 2px, transparent 4.5px) 9% 24% / 12px 12px no-repeat,
-        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 91% 18% / 11px 11px no-repeat,
-        radial-gradient(circle, #fff 0 1.4px, rgba(255, 230, 170, .85) 2.2px, transparent 5px) 22% 62% / 14px 14px no-repeat,
-        radial-gradient(circle, #fff 0 1.2px, rgba(255, 230, 170, .85) 2px, transparent 4.5px) 78% 66% / 12px 12px no-repeat,
-        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 36% 14% / 10px 10px no-repeat,
-        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 66% 36% / 10px 10px no-repeat;
+        radial-gradient(circle, #fff 0 1.2px, rgba(255, 230, 170, .85) 2px, transparent 4.5px) 5% 20% / 10px 10px no-repeat,
+        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 95% 16% / 9px 9px no-repeat,
+        radial-gradient(circle, #fff 0 1.2px, rgba(255, 230, 170, .85) 2px, transparent 4.5px) 12% 66% / 10px 10px no-repeat,
+        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 88% 70% / 9px 9px no-repeat,
+        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 27% 88% / 8px 8px no-repeat,
+        radial-gradient(circle, #fff 0 1px, rgba(255, 230, 170, .85) 1.8px, transparent 4px) 73% 90% / 8px 8px no-repeat;
     animation: starTwinkle 3.2s ease-in-out infinite;
 }
 @keyframes starTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
@@ -1952,6 +1957,7 @@ body {
 
 /* ================== پەڕتووکی ٢٢ سیستەمەکە ================== */
 .xb, .xb *{box-sizing:border-box;margin:0;padding:0;transition:none}
+.xb{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .xb, .xb *:not(i){font-family:'Noto Sans Arabic',sans-serif}
 .xb{position:relative;width:100%;max-width:440px;margin:0 auto;padding:6px 0 14px;border-radius:22px;overflow:hidden;
   background:radial-gradient(ellipse at 50% 38%,#fff8ef 0%,#f8e6d9 55%,#efd3c2 100%);
@@ -2048,7 +2054,7 @@ body {
 .xb .pg-badge i{font-size:3.4em}
 .xb .pg-ring{position:absolute;inset:-1em;border:1px dashed rgba(128,0,0,.45);border-radius:50%;animation:xbSpin 24s linear infinite}
 @keyframes xbSpin{to{transform:rotate(360deg)}}
-.xb .pg-name{position:relative;z-index:1;margin-top:1.5em;min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center;
+.xb .pg-name{position:relative;z-index:1;margin-top:1.3em;min-height:3.2em;max-height:6.4em;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;
   font-size:max(1.55em,11.5px);font-weight:800;line-height:1.55;color:#2c1810}
 .xb .pg-chip{position:relative;z-index:1;margin-top:.4em;display:inline-flex;align-items:center;gap:.5em;padding:.35em 1.1em;border-radius:2em;
   font-size:max(1em,8.5px);font-weight:700;color:#fff;box-shadow:0 .3em .8em rgba(128,0,0,.25)}
@@ -2072,11 +2078,11 @@ body {
   color:#7a665c;border:1px solid #ecd3c4}
 .xb .pg-tab:not(.on){background:#fff}
 .xb .pg-tab.on{color:#fff;border-color:transparent;box-shadow:0 .25em .6em rgba(128,0,0,.28)}
-.xb .pg-list{position:relative;z-index:1;list-style:none;margin-top:2.2em;display:flex;flex-direction:column;gap:1.3em}
+.xb .pg-list{position:relative;z-index:1;list-style:none;margin-top:2.2em;display:flex;flex-direction:column;gap:1.3em;flex:1 1 auto;min-height:0;overflow:hidden}
 .xb .pg-list li{display:flex;align-items:flex-start;gap:.75em;font-size:max(1.1em,9px);font-weight:700;line-height:1.65;color:#3b2a22}
 .xb .pg-list li i{flex:none;width:1.8em;height:1.8em;margin-top:.1em;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:#800000;color:#fff;font-size:.75em;box-shadow:0 .25em .5em rgba(128,0,0,.3)}
-.xb .pg-go{position:relative;z-index:1;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;
+.xb .pg-go{position:relative;z-index:1;flex:none;margin-top:.8em;display:flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;
   padding:.85em 1em;border-radius:.9em;font-size:max(1.05em,9px);font-weight:800;color:#fff;text-decoration:none;
   background:linear-gradient(135deg,#a31515,#800000);box-shadow:0 .4em 1em rgba(128,0,0,.38)}
 .xb .pg-go::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);
