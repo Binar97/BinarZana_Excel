@@ -745,6 +745,31 @@ body {
 }
 .p-badge-item span, .p-badge-item div { white-space: normal; word-break: break-word; }
 
+/* 📱 دوو دانە لە هەر ڕیزێک، بچووکتر، و بێ چوونە دێڕی تر */
+.profile-badges-grid { gap: 7px; }
+.p-badge-item {
+    flex: 0 0 calc(50% - 3.5px);
+    max-width: calc(50% - 3.5px);
+    min-width: 0;
+    gap: 5px;
+    padding: 4px 8px 4px 4px;
+    padding-inline: 4px 8px;
+    font-size: clamp(0.5rem, 2.55vw, 0.7rem);
+    border-radius: 20px;
+}
+.p-badge-item i {
+    width: 22px; height: 22px;
+    font-size: 0.68rem;
+}
+.p-badge-item span {
+    white-space: nowrap;
+    word-break: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+}
+
 /* ✨ ڕووناکی و درەوشانەوەی سەرەوەی کارتەکە ✨ */
 .profile-badges-box::before {
     content: '';
